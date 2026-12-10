@@ -197,6 +197,8 @@
         <div data-m="pstat" style="margin-top:34px;font-size:21px;text-align:justify;max-width:56ch">
           <p style="margin:0 0 22px">Un territoire, une organisation, une communauté ne se résument ni à leur forme, ni à leur géographie. <u>Ils se construisent par les relations qui les traversent</u>&nbsp;: les <u>usages</u> qui s'y inventent, les <u>histoires</u> qui s'y transmettent, les <u>cultures</u> qui s'y croisent, le <u>vivant</u> qui les habite.</p>
           <p style="margin:0 0 22px">De ces relations naissent des <u>mémoires collectives</u>&nbsp;: ce qu'un lieu garde de celles et ceux qui l'ont habité, ce qui s'y raconte, ce qui s'y tait. ORMA en fait sa matière de travail&nbsp;: les récolter, les traduire, les transmettre.</p>
+          <p style="margin:0 0 22px">Cette attention s'appuie sur des lectures — Maurice Halbwachs, Pierre Nora, Françoise Zonabend, Vinciane Despret — qui pensent la mémoire à des échelles différentes&nbsp;: du groupe social à la nation, du village à la relation intime avec les disparu·es.</p>
+          <p style="margin:0 0 22px">Habiter compte autant. Pour Emmanuel Levinas, la demeure n'est pas un refuge fermé&nbsp;: c'est depuis elle que l'on peut accueillir l'autre. Luce Irigaray, en lui répondant, rappelle que cet accueil a longtemps été confié aux femmes, chargées de faire lieu pour les autres sans disposer d'un lieu à elles. ORMA garde ces deux lectures en tête&nbsp;: concevoir des lieux qui accueillent, sans assigner à personne le rôle d'accueillir.</p>
           <p style="margin:0">Ces relations produisent des dynamiques visibles et invisibles. <br>Les comprendre est le préalable à toute conception juste.</p>
         </div>
         </sc-if>
@@ -205,6 +207,8 @@
         <div data-m="pstat" style="margin-top:34px;font-size:21px;text-align:justify;max-width:56ch">
           <p style="margin:0 0 22px">A territory, an organisation, a community cannot be reduced to their form or their geography. <u>They are built by the relations that run through them</u>&nbsp;: the <u>uses</u> invented there, the <u>histories</u> passed on there, the <u>cultures</u> that meet there, the <u>living</u> that inhabit them.</p>
           <p style="margin:0 0 22px">From these relations come <u>collective memories</u>&nbsp;: what a place keeps of those who have lived in it, what is told there, what goes unsaid. ORMA makes them its working material&nbsp;: gathering them, translating them, passing them on.</p>
+          <p style="margin:0 0 22px">This attention draws on readings — Maurice Halbwachs, Pierre Nora, Françoise Zonabend, Vinciane Despret — that think about memory at different scales&nbsp;: from the social group to the nation, from the village to the intimate bond with the dead.</p>
+          <p style="margin:0 0 22px">How we dwell matters just as much. For Emmanuel Levinas, the home is not a closed refuge&nbsp;: it is from there that one can welcome the other. Luce Irigaray, answering him, recalls that this welcome has long been assigned to women, expected to make a place for others without having a place of their own. ORMA keeps both readings in mind&nbsp;: designing places that welcome, without assigning anyone the role of welcoming.</p>
           <p style="margin:0">These relations produce visible and invisible dynamics. <br>Understanding them is the precondition for any sound design.</p>
         </div>
         </sc-if><div data-m="c2" style="margin-top:52px;text-align:justify;font-size:17px;column-count:2;column-gap:48px;color:#333333">
@@ -387,6 +391,19 @@
           </sc-if>
         </div>
       </div>
+      <sc-if value="{{ currentProject.hasLectures }}">
+        <div data-reveal="" style="margin-top:56px;border-top:1px solid #111111;padding-top:24px">
+          <p style="font-family:'Archivo',sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:#777777;margin:0 0 22px">{{ t.lectures }}</p>
+          <div style="display:flex;flex-direction:column;gap:26px">
+            <sc-for list="{{ currentProject.lectures }}" as="l" hint-placeholder-count="2">
+              <div style="padding-left:18px;border-left:1px solid #E7E1D4">
+                <p style="margin:0 0 4px;font-size:17px;line-height:1.5"><span style="font-family:'Archivo',sans-serif;font-weight:600">{{ l.auteur }}</span> — <em>{{ l.oeuvre }}</em> <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#9A9081">{{ l.annee }}</span></p>
+                <p style="margin:0;font-size:16px;line-height:1.6;color:#555555">{{ l.note }}</p>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
       <sc-if value="{{ currentProject.hasKit }}">
         <div data-reveal="" data-group="" style="margin-top:56px;border-top:1px solid #111111;padding-top:28px">
           <a href="{{ currentProject.kit }}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:12px;font-family:'Archivo',sans-serif;font-size:12px;letter-spacing:0.09em;text-transform:uppercase;color:#111111;text-decoration:none;border:1px solid #111111;padding:13px 20px">
@@ -494,13 +511,13 @@ class Component extends DCLogic {
       methode: 'Méthode', commanditaires: 'Commanditaires', nf: 'n. f.',
       recolter: '( Récolter )', traduire: '{ Traduire }', transmettre: '[ Transmettre ]',
       enseignement: 'Enseignement', collaborations: 'Collaborations', contact: 'Contact',
-      kitComplet: 'Télécharger le kit complet', entrer: 'Entrer',
+      kitComplet: 'Télécharger le kit complet', entrer: 'Entrer', lectures: 'Lectures',
       projetsIntro: "Les usages, les gestes, les récits, les savoir-faire et les relations deviennent les témoins d'une époque autant que les ressources des projets à venir." },
     en: { navProjets: 'projects', navPratique: 'practice', navApropos: 'about',
       methode: 'Method', commanditaires: 'Commissioning bodies', nf: 'n.',
       recolter: '( Gathering )', traduire: '{ Translating }', transmettre: '[ Passing on ]',
       enseignement: 'Teaching', collaborations: 'Collaborations', contact: 'Contact',
-      kitComplet: 'Download the full kit', entrer: 'Enter',
+      kitComplet: 'Download the full kit', entrer: 'Enter', lectures: 'Readings',
       projetsIntro: "Uses, gestures, accounts, know-how and relations become the witnesses of an era as much as the resources of the projects to come." },
   };
 
@@ -539,6 +556,9 @@ class Component extends DCLogic {
       recolter: "Série de 24 entretiens menés sur une semaine auprès des habitant·es de la ville d'Abu Dhabi et usager·ères du port, complétée par des visites immersives de la ville et des rencontres en famille — pêcheur·euses, commerçant·es, habitant·es de longue date comme expatrié·es.",
       traduire: "Ce récit collecté a permis de faire le lien entre le brief du commanditaire, le besoin des usagers et l'expertise architecturale réalisée par Cutwork — de questionner et fiabiliser le brief plutôt que de le prendre pour acquis, en le confrontant à la réalité vécue du site.",
       transmettre: "Direction artistique, scripts et réalisation d'une vidéo de 10 minutes restituant les témoignages recueillis — conçue comme outil de dialogue entre le commanditaire et le tissu social existant du port.",
+      lectures: [
+        { auteur: 'Françoise Zonabend', oeuvre: 'La Mémoire longue', annee: '1980', note: "Une mémoire longue se lit dans les lieux et se transmet d'une génération à l'autre. Les récits des habitant·es de longue date, des pêcheur·euses et des commerçant·es du port en portent une part." },
+      ],
     },
     {
       titre: "L'Unité de Voisinage",
@@ -549,6 +569,12 @@ class Component extends DCLogic {
       recolter: "Recensement des problématiques d'usage à quatre échelles imbriquées : le logement, le hall, le pied d'immeuble à usages partagés, la rue.",
       traduire: "Deux principes ont guidé la conception — l'inclusif et l'adaptatif — traduits en un système modulaire (rails lumière, parois amovibles, mobilier reconfigurable) permettant aux habitant·es de renouveler les espaces communs selon leurs besoins.",
       transmettre: "Une maquette au 1:20 et un catalogue de co-création ont été remis aux futur·es habitant·es lors d'une rencontre en espace témoin, où chacun·e choisit les usages de son pied d'immeuble.",
+      lectures: [
+        { auteur: 'Henri Lefebvre', oeuvre: 'Le Droit à la ville', annee: '1968', note: "Le droit des habitant·es à participer à la fabrique de leur cadre de vie, et pas seulement à l'occuper. Le projet en fait son postulat : l'espace commun se décide avec celles et ceux qui l'habiteront." },
+        { auteur: 'Michel de Certeau', oeuvre: "L'Invention du quotidien", annee: '1980', note: "Face à la stratégie de celui qui conçoit, les tactiques de celles et ceux qui habitent : l'usage invente toujours. Le système modulaire laisse sa place à cette invention, en se reconfigurant au fil des besoins." },
+        { auteur: 'Edward T. Hall', oeuvre: 'La Dimension cachée', annee: '1966 · trad. 1971', note: "Quatre distances — intime, personnelle, sociale, publique — qui font écho aux quatre échelles du projet : le logement, le hall, le pied d'immeuble, la rue. Et des besoins d'espace qui varient d'une culture à l'autre : d'où un système réglable plutôt qu'une norme." },
+        { auteur: 'Maurice Halbwachs', oeuvre: 'La Mémoire collective', annee: '1950', note: "Un groupe marque les lieux qu'il habite, et ces lieux l'aident à tenir ensemble. Dans un immeuble neuf, rien n'est encore commun : le pied d'immeuble choisi ensemble devient le premier cadre partagé." },
+      ],
     },
     {
       titre: 'Empreinte(s)',
@@ -562,6 +588,11 @@ class Component extends DCLogic {
       outilsRecolter: ['Brief collectif', "Trame d'entretien", 'Entretiens individuels'],
       outilsTraduire: ['Analyse qualitative', "Restitution et atelier d'affinage"],
       outilsTransmettre: ['Cahier des charges narratif'],
+      lectures: [
+        { auteur: 'Maurice Halbwachs', oeuvre: 'Les Cadres sociaux de la mémoire', annee: '1925', note: "On ne se souvient jamais seul : une mémoire individuelle prend toujours appui sur un groupe. La mission part des histoires de chacun·e pour faire apparaître ce qui les relie — y compris les mots partagés dont le sens diffère d'une personne à l'autre." },
+        { auteur: 'Janine Altounian', oeuvre: "L'Effacement des lieux", annee: '2019', note: "Hériter, c'est s'approprier : un héritage se traduit avant de pouvoir être transmis. La mission aide celles et ceux qui portent un projet à traduire leurs propres héritages en un récit commun." },
+        { auteur: 'Emmanuel Levinas', oeuvre: 'Totalité et Infini', annee: '1961', note: "La rencontre avec autrui précède tout savoir sur lui : son visage déborde ce qu'on en pense. Une éthique de l'accueil, au cœur des entretiens de la mission : recevoir le récit de chacun·e sans le faire entrer dans une grille." },
+      ],
     },
     {
       titre: 'La Fragilité des Empreintes',
@@ -573,6 +604,13 @@ class Component extends DCLogic {
       recolter: "À travers un corpus croisant histoire, anthropologie, sociologie, philosophie et psychiatrie, l'essai explore les liens entre mémoire, traumatisme et construction identitaire. Il met en évidence que les histoires familiales, les silences et les héritages invisibles façonnent durablement notre rapport à nous-mêmes et aux autres.",
       traduire: "Les recherches conduisent à une seconde intuition : la mémoire ne se transmet pas uniquement par les récits ou les archives, mais aussi par les espaces qui les rendent possibles. Les schémas réalisés dans l'essai traduisent les processus de reconnaissance de soi, de reconnaissance sociale et de transmission générationnelle. Ils montrent également que les lieux — domestiques, institutionnels ou mémoriels — influencent profondément la manière dont une mémoire peut être racontée, partagée ou au contraire empêchée. L'espace apparaît alors comme un révélateur de mémoire : il accueille les récits, favorise les interactions et soutient les processus de reconnaissance.",
       transmettre: "L'essai se conclut par une question qui ouvre la recherche suivante : comment le design peut-il concevoir des dipositifs spatiaux capables de soutenir, révéler et transmettre les mémoires familiales ? Cette interrogation marque un déplacement du regard. L'enjeu n'est plus uniquement de préserver des archives ou de concevoir des mémoriaux, mais d'imaginer des expériences spatiales qui permettent aux individus de faire émerger leurs récits, de les partager et de les inscrire dans une mémoire collective vivante. Cette question devient le point de départ du projet Récolte(s).",
+      lectures: [
+        { auteur: 'Maurice Halbwachs', oeuvre: 'Les Cadres sociaux de la mémoire · La Mémoire collective', annee: '1925 · 1950', note: "Appui de l'essai sur la mémoire collective : la mémoire individuelle est un produit du groupe social. Un souvenir ne se stabilise qu'en s'inscrivant dans des cadres partagés — le langage, l'espace, le temps." },
+        { auteur: 'Paul Ricœur', oeuvre: "La Mémoire, l'histoire, l'oubli · Parcours de la reconnaissance", annee: '2000 · 2004', note: "Fil conducteur du mémoire : la trace, la dette et la reconnaissance — reconnaître quelque chose, se reconnaître soi-même, être reconnu·e par les autres." },
+        { auteur: 'Emmanuel Levinas', oeuvre: "« La trace de l'autre »", annee: '1963', note: "Levinas distingue le signe, qui reste dans l'ordre du monde, de la trace d'un passé qui n'a jamais été présent et qui vient déranger cet ordre. L'essai reprend cette distinction à sa manière, en opposant la trace à l'empreinte." },
+        { auteur: 'Janine Altounian', oeuvre: "L'Effacement des lieux", annee: '2019', note: "Fille de rescapés du génocide arménien, Janine Altounian interroge ce que deviennent les mémoires quand les lieux eux-mêmes ont été effacés, et le travail de traduction qui permet aux héritier·es de les transmettre, souvent sur plusieurs générations." },
+        { auteur: 'Edward T. Hall', oeuvre: 'La Dimension cachée', annee: '1966 · trad. 1971', note: "La proxémie : chaque culture habite un monde sensoriel différent, et l'espace façonne ses habitant·es autant qu'il est façonné par eux. Lire une empreinte suppose d'en partager le langage culturel." },
+      ],
     },
     {
       titre: 'Héritage(s)',
@@ -581,10 +619,16 @@ class Component extends DCLogic {
       photoBrute: true,
       annees: '2022',
       categorie: 'Projet de diplôme',
-      contexte: "Dispositif itinérant de collecte des mémoires familiales liées à la Guerre d'Algérie, conçu pour les lycées marseillais — ville où deux tiers des habitant·es ont un lien avec l'Algérie sur trois générations.",
+      contexte: "Dispositif itinérant de collecte des mémoires familiales liées à la Guerre d'Algérie, conçu pour les lycées marseillais — ville où deux tiers des habitant·es ont un lien avec l'Algérie sur trois générations. Plutôt qu'un lieu de mémoire, le dispositif se veut un lieu de collecte des mémoires : léger, éphémère, où la mémoire collective se construit avec celles et ceux qui la portent, plutôt que d'être fixée d'en haut.",
       recolter: "Réunir les récits avant de produire les formes. Héritage(s) s'appuie sur un travail de collecte mené auprès des élèves, des enseignant·es, des familles et des témoins afin de faire émerger une mémoire située, multiple et parfois contradictoire.",
       traduire: "Le projet transforme cette matière en un parcours pédagogique fondé sur les temporalités de la transmission. Chaque séquence — apprendre, rassembler, témoigner, se reconnaître — engage de nouveaux acteurs et fait évoluer la mémoire, non comme un contenu figé, mais comme une construction collective. Au fil de ce processus, les participant·es élaborent une carte sensible mémorielle qui accompagne le parcours et révèle les liens entre leurs récits.",
       transmettre: "La diffusion constitue une nouvelle étape du projet plutôt qu'un aboutissement. En partageant les récits produits, Héritage(s) prolonge la transmission au-delà du cadre scolaire et fait de chaque participant un potentiel passeur de mémoire.",
+      lectures: [
+        { auteur: 'Pierre Nora', oeuvre: 'Les Lieux de mémoire', annee: '1984—1992', note: "Pour Pierre Nora, les sociétés modernes ne vivent plus dans la mémoire : elles la fabriquent, à travers des lieux de mémoire portés par l'histoire et l'État. Héritage(s) en prend le contre-pied : un lieu léger, itinérant, où la mémoire se collecte plutôt qu'elle ne se fixe." },
+        { auteur: 'Maurice Halbwachs', oeuvre: 'Les Cadres sociaux de la mémoire', annee: '1925', note: "On ne se souvient jamais seul : un souvenir ne tient que s'il s'inscrit dans des cadres partagés — un langage, un temps, un espace. Pour les héritages de la guerre d'Algérie, ces cadres font souvent défaut ; le parcours cherche à les recréer, le temps de la transmission." },
+        { auteur: 'Raphaëlle Branche', oeuvre: "« Papa, qu'as-tu fait en Algérie ? » Enquête sur un silence familial", annee: '2020', note: "À partir d'une vaste enquête auprès des familles d'appelés, l'historienne montre comment le silence sur la guerre s'est noué dès le conflit, puis transformé d'une génération à l'autre. Héritage(s) part de ces silences pour ouvrir la parole." },
+        { auteur: 'Janine Altounian', oeuvre: "L'Effacement des lieux", annee: '2019', note: "Quand les lieux d'une histoire ont été effacés, sa mémoire passe par un travail de traduction mené par les héritier·es. Le parcours invite les élèves à devenir, à leur tour, les traducteur·rices de ce qu'ils et elles ont reçu." },
+      ],
     },
     {
       titre: 'Récolte(s)',
@@ -600,6 +644,11 @@ class Component extends DCLogic {
       outilsTraduire: ['Grille de transcription', "Tableau d'inventaire", 'Grille d’analyse des motifs'],
       outilsTransmettre: ['Arbre de décision de restitution'],
       kit: 'public/documents/kit-recoltes.zip',
+      lectures: [
+        { auteur: 'Françoise Zonabend', oeuvre: 'La Mémoire longue', annee: '1980', note: "À l'échelle d'un village, une mémoire qui se transmet par la généalogie orale, les parcelles et les chemins, d'une génération à l'autre. Récolte(s) en reprend l'échelle familiale : l'arbre se reconstitue par la parole." },
+        { auteur: 'Vinciane Despret', oeuvre: 'Au bonheur des morts', annee: '2015', note: "Une relation active et inventive entre les vivant·es et leurs disparu·es, qui passe par des objets, des signes, des gestes. Les portraits sensibles des aïeul·es prolongent cette co-présence." },
+        { auteur: 'Janine Altounian', oeuvre: "L'Effacement des lieux", annee: '2019', note: "Un héritage ne se reçoit pas passivement : il doit être approprié, traduit. Récolte(s) donne aux familles des outils pour ce travail, à partir de ce qui reste — objets, documents, récits." },
+      ],
     },
     {
       titre: 'Petit Poucet',
@@ -659,6 +708,9 @@ class Component extends DCLogic {
       recolter: "Twenty-four interviews over one week with residents of Abu Dhabi and users of the port, alongside immersive visits across the city and meetings held in people's homes — fishers, traders, long-standing residents and expatriates alike.",
       traduire: "The accounts gathered made it possible to connect the client's brief, the needs of users and the architectural expertise carried out by Cutwork — to question and strengthen the brief rather than take it as given, by holding it against the lived reality of the site.",
       transmettre: "Art direction, script and production of a ten-minute film returning the testimonies gathered — conceived as a tool for dialogue between the client and the port's existing social fabric.",
+      lectures: [
+        { auteur: 'Françoise Zonabend', oeuvre: 'La Mémoire longue', annee: '1980', note: "A long memory can be read in places and passes from one generation to the next. The accounts of the port's long-standing residents, fishers and traders carry part of it." },
+      ],
     },
     'unite-de-voisinage': {
       titre: 'The Neighbourhood Unit',
@@ -667,6 +719,12 @@ class Component extends DCLogic {
       recolter: "A survey of everyday-use issues across four nested scales: the dwelling, the lobby, the shared ground floor, the street.",
       traduire: "Two principles guided the design — inclusive and adaptive — translated into a modular system (lighting tracks, movable partitions, reconfigurable furniture) that lets residents renew the shared spaces as their needs change.",
       transmettre: "A 1:20 model and a co-creation catalogue were handed to future residents at a meeting held in the show flat, where each person chooses the uses of their own ground floor.",
+      lectures: [
+        { auteur: 'Henri Lefebvre', oeuvre: 'Le Droit à la ville', annee: '1968', note: "The right of inhabitants to take part in shaping their living environment, not merely to occupy it. The project takes it as its premise: shared space is decided with those who will live in it." },
+        { auteur: 'Michel de Certeau', oeuvre: "L'Invention du quotidien", annee: '1980', note: "Against the strategy of the one who designs, the tactics of those who dwell: use always invents. The modular system leaves room for that invention, reconfiguring as needs change." },
+        { auteur: 'Edward T. Hall', oeuvre: 'The Hidden Dimension', annee: '1966', note: "Four distances — intimate, personal, social, public — echoing the project's four scales: the dwelling, the lobby, the ground floor, the street. And spatial needs that vary from one culture to another: hence an adjustable system rather than a norm." },
+        { auteur: 'Maurice Halbwachs', oeuvre: 'La Mémoire collective', annee: '1950', note: "A group marks the places it inhabits, and those places help it hold together. In a new building nothing is shared yet: the ground floor chosen together becomes the first shared framework." },
+      ],
     },
     empreintes: {
       titre: 'Imprint(s)',
@@ -679,6 +737,11 @@ class Component extends DCLogic {
       outilsRecolter: ['Collective brief', 'Interview guide', 'Individual interviews'],
       outilsTraduire: ['Qualitative analysis', 'Restitution and refinement workshop'],
       outilsTransmettre: ['Narrative brief'],
+      lectures: [
+        { auteur: 'Maurice Halbwachs', oeuvre: 'Les Cadres sociaux de la mémoire', annee: '1925', note: "No one remembers alone: an individual memory always rests on a group. The mission starts from each person's history to bring out what connects them — including the shared words that mean different things from one person to the next." },
+        { auteur: 'Janine Altounian', oeuvre: "L'Effacement des lieux", annee: '2019', note: "To inherit is to appropriate: an inheritance is translated before it can be passed on. The mission helps those who carry a project translate their own inheritances into a shared narrative." },
+        { auteur: 'Emmanuel Levinas', oeuvre: 'Totalité et Infini', annee: '1961', note: "The encounter with the other comes before any knowledge of them: their face exceeds what we think of it. An ethics of welcome at the heart of the mission's interviews: receiving each person's account without forcing it into a grid." },
+      ],
     },
     fragilite: {
       titre: 'The Fragility of Imprints',
@@ -688,15 +751,28 @@ class Component extends DCLogic {
       recolter: "Drawing on a corpus spanning history, anthropology, sociology, philosophy and psychiatry, the essay explores the links between memory, trauma and the construction of identity. It shows that family histories, silences and invisible inheritances durably shape our relationship to ourselves and to others.",
       traduire: "The research leads to a second intuition: memory is not transmitted through accounts and archives alone, but also through the spaces that make them possible. The diagrams in the essay translate the processes of self-recognition, social recognition and generational transmission. They also show that places — domestic, institutional or memorial — deeply influence how a memory can be told, shared, or on the contrary prevented. Space then appears as a revealer of memory: it holds accounts, encourages interaction and supports the work of recognition.",
       transmettre: "The essay closes on a question that opens the next piece of research: how can design conceive spatial devices capable of supporting, revealing and transmitting family memories? This marks a shift of attention. The point is no longer only to preserve archives or design memorials, but to imagine spatial experiences that let people bring their own accounts to the surface, share them and inscribe them in a living collective memory. That question became the starting point of Récolte(s).",
+      lectures: [
+        { auteur: 'Maurice Halbwachs', oeuvre: 'Les Cadres sociaux de la mémoire · La Mémoire collective', annee: '1925 · 1950', note: "The essay's grounding on collective memory: individual memory is a product of the social group. A memory only settles by finding its place within shared frameworks — language, space, time." },
+        { auteur: 'Paul Ricœur', oeuvre: "La Mémoire, l'histoire, l'oubli · Parcours de la reconnaissance", annee: '2000 · 2004', note: "The thesis's guiding thread: the trace, the debt and recognition — recognising something, recognising oneself, being recognised by others." },
+        { auteur: 'Emmanuel Levinas', oeuvre: "« La trace de l'autre »", annee: '1963', note: "Levinas distinguishes the sign, which remains within the order of the world, from the trace of a past that was never present and which comes to disturb that order. The essay takes up this distinction in its own way, setting the trace against the imprint." },
+        { auteur: 'Janine Altounian', oeuvre: "L'Effacement des lieux", annee: '2019', note: "The daughter of survivors of the Armenian genocide, Janine Altounian asks what becomes of memories when the places themselves have been erased, and what work of translation lets heirs pass them on, often over several generations." },
+        { auteur: 'Edward T. Hall', oeuvre: 'The Hidden Dimension', annee: '1966', note: "Proxemics: each culture inhabits a different sensory world, and space shapes its inhabitants as much as it is shaped by them. Reading an imprint means sharing its cultural language." },
+      ],
     },
     heritages: {
       titre: 'Héritage(s)',
       fichierLabel: 'Download the presentation',
       categorie: 'Graduation project',
-      contexte: "A travelling device for gathering the family memories tied to the Algerian War, designed for secondary schools in Marseille — a city where two thirds of residents have a link to Algeria across three generations.",
+      contexte: "A travelling device for gathering the family memories tied to the Algerian War, designed for secondary schools in Marseille — a city where two thirds of residents have a link to Algeria across three generations. Rather than a site of memory, the device is meant as a place for gathering memories: light, temporary, where collective memory is built with those who carry it rather than fixed from above.",
       recolter: "Bringing the accounts together before producing any form. Héritage(s) rests on collection work carried out with students, teachers, families and witnesses, in order to bring out a situated memory: multiple, and at times contradictory.",
       traduire: "The project turns this material into a teaching path built on the temporalities of transmission. Each sequence — learning, gathering, testifying, recognising oneself — engages new participants and shifts the memory, not as fixed content but as a collective construction. Along the way, participants build a sensitive memory map that accompanies the path and reveals the links between their accounts.",
       transmettre: "Circulation is a further stage of the project rather than its conclusion. By sharing the accounts produced, Héritage(s) extends transmission beyond the school and makes every participant a potential carrier of memory.",
+      lectures: [
+        { auteur: 'Pierre Nora', oeuvre: 'Les Lieux de mémoire', annee: '1984—1992', note: "For Pierre Nora, modern societies no longer live within memory: they manufacture it, through sites of memory carried by history and the State. Héritage(s) takes the opposite path: a light, travelling place where memory is gathered rather than fixed." },
+        { auteur: 'Maurice Halbwachs', oeuvre: 'Les Cadres sociaux de la mémoire', annee: '1925', note: "No one remembers alone: a memory only holds if it fits within shared frameworks — a language, a time, a space. For the legacies of the Algerian War, those frameworks are often missing; the path sets out to rebuild them, for the time of transmission." },
+        { auteur: 'Raphaëlle Branche', oeuvre: "« Papa, qu'as-tu fait en Algérie ? » Enquête sur un silence familial", annee: '2020', note: "Drawing on a wide survey of conscripts' families, the historian shows how silence about the war took hold during the conflict itself, then shifted from one generation to the next. Héritage(s) starts from those silences to open up speech." },
+        { auteur: 'Janine Altounian', oeuvre: "L'Effacement des lieux", annee: '2019', note: "When the places of a history have been erased, its memory passes through a work of translation carried out by the heirs. The path invites students to become, in turn, translators of what they have received." },
+      ],
     },
     recoltes: {
       titre: 'Récolte(s)',
@@ -709,6 +785,11 @@ class Component extends DCLogic {
       outilsRecolter: ['Ethics charter', 'Angle sheet', 'Field notebook', 'Interview guide', 'Family mapping'],
       outilsTraduire: ['Transcription grid', 'Inventory table', 'Pattern analysis grid'],
       outilsTransmettre: ['Restitution decision tree'],
+      lectures: [
+        { auteur: 'Françoise Zonabend', oeuvre: 'La Mémoire longue', annee: '1980', note: "At the scale of a village, a memory passed on through oral genealogy, plots of land and paths, from one generation to the next. Récolte(s) takes up its family scale: the tree is rebuilt through speech." },
+        { auteur: 'Vinciane Despret', oeuvre: 'Au bonheur des morts', annee: '2015', note: "An active, inventive relationship between the living and their dead, carried by objects, signs and gestures. The sensitive portraits of forebears extend this co-presence." },
+        { auteur: 'Janine Altounian', oeuvre: "L'Effacement des lieux", annee: '2019', note: "An inheritance is not received passively: it has to be appropriated, translated. Récolte(s) gives families tools for that work, starting from what remains — objects, documents, accounts." },
+      ],
     },
     'petit-poucet': {
       titre: 'Petit Poucet',
@@ -902,6 +983,7 @@ class Component extends DCLogic {
           outilsRecolter: oR, outilsTraduire: oT, outilsTransmettre: oX,
           hasOutilsRecolter: oR.length > 0, hasOutilsTraduire: oT.length > 0, hasOutilsTransmettre: oX.length > 0,
           hasKit: !!cp.kit && this.state.kitReady !== false,
+          lectures: cp.lectures || [], hasLectures: !!(cp.lectures && cp.lectures.length),
           hasPhoto: !cp.sansPhoto,
           photoBrute: !cp.sansPhoto && !!cp.photoBrute,
           photoGradee: !cp.sansPhoto && !cp.photoBrute,
