@@ -68,6 +68,9 @@
       [data-m="fmedia"] { grid-template-columns: minmax(0,1fr) !important; margin-bottom: 36px !important; }
       [data-m="fmphoto"] { min-height: 0 !important; aspect-ratio: 3 / 2 !important; }
       [data-m="schemas"] { grid-template-columns: 1fr !important; }
+      [data-m="galerie"] { grid-template-columns: 1fr !important; }
+      [data-m="credphoto"] { margin: -26px 0 36px !important; }
+      [data-m="explo"] { grid-template-columns: 48px 1fr !important; gap: 0 12px !important; }
 
       [data-m="fpad"] { padding: 22px 20px 26px !important; margin-top: 8px !important; border-color: #dddddd !important; }
       [data-m="fpad"] svg { width: 64px !important; margin-bottom: 10px !important; }
@@ -340,6 +343,9 @@
         </sc-if>
       </div>
       </sc-if>
+      <sc-if value="{{ currentProject.hasCreditPhoto }}">
+      <p data-m="credphoto" style="font-family:'Archivo',sans-serif;font-size:11.5px;color:#9A9A9A;margin:-38px 0 48px">{{ currentProject.creditPhoto }}</p>
+      </sc-if>
       </div>
 
       <div data-m="indent" style="margin-left:18%;max-width:min(820px,82%)">
@@ -391,6 +397,19 @@
           </sc-if>
         </div>
       </div>
+      <sc-if value="{{ currentProject.hasGalerie }}">
+        <div data-reveal="" style="margin-top:56px;border-top:1px solid #111111;padding-top:24px">
+          <p style="font-family:'Archivo',sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:#777777;margin:0 0 22px">{{ t.images }}</p>
+          <div data-m="galerie" style="display:grid;grid-template-columns:1fr 1fr;gap:36px 24px;align-items:start">
+            <sc-for list="{{ currentProject.galerie }}" as="g" hint-placeholder-count="2">
+              <a href="{{ g.src }}" target="_blank" rel="noopener noreferrer" style="display:block;color:#111111;text-decoration:none;grid-column:{{ g.col }}">
+                <img src="{{ g.src }}" alt="{{ g.legende }}" loading="lazy" style="display:block;width:100%;height:auto;background:#F2F1EE">
+                <span style="display:block;margin-top:10px;font-family:'Archivo',sans-serif;font-size:12.5px;line-height:1.5;color:#777777">{{ g.legende }}</span>
+              </a>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
       <sc-if value="{{ currentProject.hasSchemas }}">
         <div data-reveal="" style="margin-top:56px;border-top:1px solid #111111;padding-top:24px">
           <p style="font-family:'Archivo',sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:#777777;margin:0 0 22px">{{ currentProject.schemasTitre }}</p>
@@ -497,6 +516,26 @@
         </div>
         </div>
 
+        <div data-reveal="" style="border-top:1px solid #111111;padding:28px 0 64px">
+          <h2 style="font-weight:600;font-size:27px;margin:0 0 26px">{{ t.explorations }}</h2>
+          <div style="display:flex;flex-direction:column;gap:22px">
+            <sc-for list="{{ explorations }}" as="x" hint-placeholder-count="7">
+              <div data-m="explo" style="display:grid;grid-template-columns:64px 1fr;gap:0 20px">
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#9A9081;padding-top:4px">{{ x.annee }}</span>
+                <div>
+                  <h3 style="font-weight:600;font-size:19px;margin:0 0 4px">{{ x.titre }}</h3>
+                  <p style="font-size:17px;line-height:1.55;margin:0;color:#444444;text-align:justify">{{ x.texte }}</p>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div data-reveal="" style="border-top:1px solid #111111;padding:28px 0 64px">
+          <h2 style="font-weight:600;font-size:27px;margin:0 0 26px">{{ t.savoirFaire }}</h2>
+          <p style="font-size: 19px; margin: 0; font-weight: 200">{{ savoirFaire }}</p>
+        </div>
+
         <div data-reveal="" style="border-top:1px solid #111111;padding:28px 0">
           <h2 style="font-weight:600;font-size:27px;margin:0 0 26px">{{ t.contact }}</h2>
           <p style="font-size: 16px; font-weight: 600; margin: 0 0 14px; font-family: Archivo"><a href="mailto:contact@ormastudio.space">contact@ormastudio.space</a></p>
@@ -535,14 +574,14 @@ class Component extends DCLogic {
     fr: { navProjets: 'projets', navPratique: 'pratique', navApropos: 'à propos',
       methode: 'Méthode', commanditaires: 'Commanditaires', nf: 'n. f.',
       recolter: '( Récolter )', traduire: '{ Traduire }', transmettre: '[ Transmettre ]',
-      enseignement: 'Enseignement', collaborations: 'Collaborations', contact: 'Contact',
-      kitComplet: 'Télécharger le kit complet', entrer: 'Entrer', lectures: 'Lectures', precedent: 'Projet précédent', suivant: 'Projet suivant',
+      enseignement: 'Enseignement', collaborations: 'Collaborations', contact: 'Contact', explorations: 'Explorations sociales', savoirFaire: 'Savoir-faire',
+      kitComplet: 'Télécharger le kit complet', entrer: 'Entrer', lectures: 'Lectures', images: 'Images', precedent: 'Projet précédent', suivant: 'Projet suivant',
       projetsIntro: "Les usages, les gestes, les récits, les savoir-faire et les relations deviennent les témoins d'une époque autant que les ressources des projets à venir." },
     en: { navProjets: 'projects', navPratique: 'practice', navApropos: 'about',
       methode: 'Method', commanditaires: 'Commissioning bodies', nf: 'n.',
       recolter: '( Gathering )', traduire: '{ Translating }', transmettre: '[ Passing on ]',
-      enseignement: 'Teaching', collaborations: 'Collaborations', contact: 'Contact',
-      kitComplet: 'Download the full kit', entrer: 'Enter', lectures: 'Readings', precedent: 'Previous project', suivant: 'Next project',
+      enseignement: 'Teaching', collaborations: 'Collaborations', contact: 'Contact', explorations: 'Social explorations', savoirFaire: 'Skills',
+      kitComplet: 'Download the full kit', entrer: 'Enter', lectures: 'Readings', images: 'Images', precedent: 'Previous project', suivant: 'Next project',
       projetsIntro: "Uses, gestures, accounts, know-how and relations become the witnesses of an era as much as the resources of the projects to come." },
   };
 
@@ -556,8 +595,8 @@ class Component extends DCLogic {
       fichier: 'public/documents/plasticite-essai.pdf', fichierLabel: "Télécharger l'essai",
       fichier2: 'public/documents/plasticite-manifeste-a3.pdf', fichier2Label: 'Télécharger le manifeste',
       categorie: 'Chaire · Recherche, édition & production',
-      contexte: "La Chaire « Plasticité des Lieux de Vie », hébergée par Strate École de Design et la Région Île-de-France dans le cadre du programme régional « Construire au Futur, Habiter le Futur », explore une approche sensible et systémique du territoire par le design.",
-      credits: "Intervention comme chargée de projet, rédactrice et conceptrice graphique aux côtés d'Anne Bugugnani (directrice de la Chaire), Sophie Rouay-Lambert et Martin Locret-Collet (chercheur·euses référent·es).",
+      contexte: "La Chaire « Plasticité des Lieux de Vie », hébergée par Strate École de Design et la Région Île-de-France dans le cadre du programme régional « Construire au Futur, Habiter le Futur », explore une approche sensible et systémique du territoire par le design. La plasticité y devient une méthode : la personne habitante est le fil conducteur du territoire, et le designer un agent de reliance entre habitant·es, institutions et acteurs de l'habitat.",
+      credits: "Mission menée aux côtés d'Anne Bugugnani (directrice de la Chaire), Sophie Rouay-Lambert et Martin Locret-Collet (chercheur·euses référent·es).",
       fichierVisuel: 'public/images/projets/apercu-plasticite-essai.webp',
       fichier2Visuel: 'public/images/projets/apercu-plasticite-manifeste.webp',
       schemasTitre: 'Les quatre plasticités',
@@ -569,7 +608,11 @@ class Component extends DCLogic {
       ],
       recolter: "Rédaction d'articles sur des projets exemplaires venant illustrer les quatre plasticités identifiées par la recherche de la Chaire — relationnelle, organisationnelle, œconomique et technique — et conception éditoriale du site web qui les rassemble.",
       traduire: "Conception du manifeste « La Fabrique de la Plasti-Cité », qui formalise la méthode de la Chaire, ainsi que du schéma de synthèse reliant les quatre plasticités aux rôles du designer. Cette traduction graphique et éditoriale rend opérante une recherche jusque-là dispersée entre séminaires et contributions de chercheur·euses.",
-      transmettre: "Conception de la trame de discours, choix des intervenant·es et production de la matinée de restitution « Le Temps comme matériau du Projet » (4 juin 2026) — réunissant l'Atelier CRAFT, Bellastock et Vraiment Vraiment autour de la méthode plastique. Co-direction de l'essai « Faire reliance pour Faire Plasticité », qui prolonge cette restitution au-delà de l'événement.",
+      transmettre: "Production de la matinée de restitution « Le Temps comme matériau du Projet » (4 juin 2026), pensée pour relier droit, architecture et design : trame de discours, curation des intervenant·es — Olivier Jaspart, juriste en droit administratif des communs, l'Atelier CRAFT, Bellastock et Vraiment Vraiment —, préparation de leurs interventions, présentation et co-animation. Co-direction de l'essai « Faire reliance pour Faire Plasticité », qui prolonge cette restitution au-delà de l'événement. Le manifeste et l'essai sont publiés en libre accès.",
+      galerie: [
+        { src: 'public/images/projets/galerie-plasticite-matinee.webp', legende: "Matinée de restitution « Le Temps comme matériau du Projet », 4 juin 2026.", plein: false },
+        { src: 'public/images/projets/galerie-plasticite-site.webp', legende: "Le site de la Chaire, qui rassemble les articles sur les quatre plasticités.", plein: false },
+      ],
     },
     {
       titre: 'Veolia — Siège social',
@@ -581,10 +624,14 @@ class Component extends DCLogic {
       recolter: "Douze entretiens menés auprès de employé.es, complétés par deux journées de terrain — pour documenter les usages tels qu'ils sont réellement vécus, plutôt que tels qu'ils sont prescrits par l'organisation existante.",
       traduire: "Cette matière a été croisée avec l'équipe de l'Atelier CRAFT pour identifier les écarts entre usages réels et répartition actuelle des espaces, et en dégager des principes de réorganisation.",
       transmettre: "Restitution sous forme de présentation stratégique co-construite avec Atelier CRAFT, posant les bases du remaniement du siège. Mission en cours.",
+      galerie: [
+        { src: 'public/images/projets/galerie-veolia-usages.webp', legende: "Document de travail : lecture des usages étage par étage.", plein: false },
+      ],
     },
     {
       titre: 'Mina Zayed',
       slug: 'mina-zayed',
+      creditPhoto: '© Cutwork',
       annees: '2024',
       categorie: 'Recherche de terrain & production vidéo',
       contexte: "Recherche qualitative pour la réhabilitation du port de Mina Zayed à Abu Dhabi, commandée par MiZa à Cutwork.",
@@ -594,6 +641,36 @@ class Component extends DCLogic {
       lectures: [
         { auteur: 'Françoise Zonabend', oeuvre: 'La Mémoire longue', annee: '1980', note: "Une mémoire longue se lit dans les lieux et se transmet d'une génération à l'autre. Les récits des habitant·es de longue date, des pêcheur·euses et des commerçant·es du port en portent une part." },
       ],
+      galerie: [
+        { src: 'public/images/projets/galerie-mina-zayed-terrain.webp', legende: "Entretiens et tournage de la vidéo, Abu Dhabi, 2024. © Cutwork", plein: true },
+      ],
+    },
+    {
+      titre: 'Commune',
+      slug: 'commune',
+      creditPhoto: '© Cutwork',
+      annees: '2023',
+      categorie: "Recherche & design d'intérieur",
+      credits: "Mission menée avec Cutwork.",
+      contexte: "Comment soutenir les familles monoparentales et les aider à trouver un nouvel équilibre durable ? Commune est un coliving pensé pour elles : parents seuls et enfants y partagent un lieu de vie, entre espaces communs et espaces à soi.",
+      recolter: "Recherche et veille sur les nouvelles façons de vivre ensemble et sur les besoins des parents seuls et de leurs enfants. Les usages sont recensés selon trois publics : les enfants (lire, construire, expérimenter, se cacher), les parents (se ressourcer, se rencontrer, rompre l'isolement) et la famille réunie (apprendre, participer, appartenir).",
+      traduire: "Ces usages deviennent des espaces : des lieux partagés par tout le monde, et des mondes parallèles réservés aux enfants ou aux parents. Des murs habitables qui cachent des recoins, une typologie compacte et modulaire pour réduire les mètres carrés, et une même palette pour les espaces privés et partagés, pour que chacun·e se sente chez soi partout.",
+      transmettre: "Look & Feel final, puis sélection du mobilier, des matériaux et des équipements pièce par pièce : un catalogue de mobilier abordable et pré-existant, pour faciliter l'entretien et baisser les coûts, des détournements et des pièces sur mesure — poufs, encadrements à hublot, table pliante, signalétique en chiffres. Mise en espace de l'ensemble.",
+      galerie: [
+        { src: 'public/images/projets/galerie-commune-studio.webp', legende: "Une typologie compacte et modulaire. © Cutwork", plein: true },
+      ],
+    },
+    {
+      titre: 'RIVP — Le Cargo',
+      slug: 'rivp-cargo',
+      creditPhoto: '© Cutwork',
+      annees: '2022—2023',
+      categorie: "Recherche de terrain & design d'intérieur",
+      credits: "Mission menée avec Cutwork.",
+      contexte: "Comment penser des espaces de travail qui correspondent à nos manières de vivre aujourd'hui ? La RIVP cherchait à renouveler l'aménagement intérieur, le mobilier et la signalétique de ses locaux d'activités — incubateurs, hôtels industriels, ateliers d'artisan·es, hôtels d'entreprises —, des lieux aux usages très différents. La proposition a été simulée au Cargo, à Rosa Parks (Paris 19e).",
+      recolter: "Visite de six sites — Urban Lab, Métropole 19, le Cargo, Berlier, Réunion, Brûlon-Cîteaux — et analyse de leurs espaces partagés : l'entrée, la cafétéria, la salle de réunion, l'extérieur, les circulations, le bureau du manager. Pour chacun, une même question : l'espace amène-t-il à la collectivité ?",
+      traduire: "Les observations convergent vers une question : comment créer une communauté RIVP qui fasse vivre le quartier ? Le concept y répond par la porosité — des étages privés pour les locataires, des rez-de-chaussée et des toits ouverts aux habitant·es et aux passant·es. Le langage graphique de la présentation, proposé en parallèle, a donné leur forme aux aménagements.",
+      transmettre: "Une proposition à quatre échelles, simulée au Cargo : le quartier, avec un réseau de lieux qui participent à la vie locale ; le bâtiment, entre étages privés et espaces ouverts ; le mobilier, une famille de meubles et de matériaux faciles à installer dans l'existant ; la signalétique, pour faciliter les micro-usages et donner une cohérence à des locaux très différents.",
     },
     {
       titre: "L'Unité de Voisinage",
@@ -601,15 +678,18 @@ class Component extends DCLogic {
       youtube: 'y4UE13gn944',
       annees: '2021',
       categorie: 'Commande Bouygues Immobilier · Conception collaborative',
-      contexte: "Commande de laboratoire d'espaces à l'échelle du quartier, sous le thème de l'urbanisme transitoire pour Bouygues Immobilier.",
+      contexte: "Commande de laboratoire d'espaces à l'échelle du quartier, sous le thème de l'urbanisme transitoire pour Bouygues Immobilier : un atelier de co-conception entre futur·es voisin·es, pour lutter contre l'inoccupation et l'obsolescence des mètres carrés.",
       recolter: "Recensement des problématiques d'usage à quatre échelles imbriquées : le logement, le hall, le pied d'immeuble à usages partagés, la rue.",
       traduire: "Deux principes ont guidé la conception — l'inclusif et l'adaptatif — traduits en un système modulaire (rails lumière, parois amovibles, mobilier reconfigurable) permettant aux habitant·es de renouveler les espaces communs selon leurs besoins.",
-      transmettre: "Une maquette au 1:20 et un catalogue de co-création ont été remis aux futur·es habitant·es lors d'une rencontre en espace témoin, où chacun·e choisit les usages de son pied d'immeuble.",
+      transmettre: "Une maquette au 1:20 et un carnet de co-conception ont été remis aux futur·es habitant·es lors d'une rencontre en espace témoin, où chacun·e choisit les usages de son pied d'immeuble.",
       lectures: [
         { auteur: 'Henri Lefebvre', oeuvre: 'Le Droit à la ville', annee: '1968', note: "Le droit des habitant·es à participer à la fabrique de leur cadre de vie, et pas seulement à l'occuper. Le projet en fait son postulat : l'espace commun se décide avec celles et ceux qui l'habiteront." },
         { auteur: 'Michel de Certeau', oeuvre: "L'Invention du quotidien", annee: '1980', note: "Face à la stratégie de celui qui conçoit, les tactiques de celles et ceux qui habitent : l'usage invente toujours. Le système modulaire laisse sa place à cette invention, en se reconfigurant au fil des besoins." },
         { auteur: 'Edward T. Hall', oeuvre: 'La Dimension cachée', annee: '1966 · trad. 1971', note: "Quatre distances — intime, personnelle, sociale, publique — qui font écho aux quatre échelles du projet : le logement, le hall, le pied d'immeuble, la rue. Et des besoins d'espace qui varient d'une culture à l'autre : d'où un système réglable plutôt qu'une norme." },
         { auteur: 'Maurice Halbwachs', oeuvre: 'La Mémoire collective', annee: '1950', note: "Un groupe marque les lieux qu'il habite, et ces lieux l'aident à tenir ensemble. Dans un immeuble neuf, rien n'est encore commun : le pied d'immeuble choisi ensemble devient le premier cadre partagé." },
+      ],
+      galerie: [
+        { src: 'public/images/projets/galerie-unite-maquette.webp', legende: "Maquette d'aménagement des espaces par l'usage.", plein: false },
       ],
     },
     {
@@ -619,10 +699,10 @@ class Component extends DCLogic {
       categorie: "Mission d'accompagnement · Récit & programmation",
       contexte: "Empreinte(s) est une mission d'accompagnement pour les projets culturels qui prennent appui sur des mémoires collectives. À partir des histoires personnelles et culturelles de celles et ceux qui portent le projet, elle fait émerger un récit commun, puis le traduit en cahier des charges narratif et en programme d'usages et d'espaces. Des histoires éparses à une empreinte commune.",
       recolter: "La mission s'ouvre par un brief collectif : une session commune pour découvrir le projet, son écosystème et ses valeurs, délimiter le champ d'action et faire émerger les intentions partagées. Une trame d'entretien est ensuite construite à partir de ce brief, puis ajustée à chaque interlocuteur·rice. Les entretiens sont menés séparément, sur un même fil — histoire personnelle, histoire culturelle, vision fondatrice — pour entrer dans l'intime des ambitions et de la vision de chacun·e avant toute mise en commun.",
-      traduire: "Les récits recueillis sont croisés par une analyse qualitative, qui met en évidence les convergences, les écarts et les mots partagés dont le sens diffère d'une personne à l'autre. Cette lecture est restituée à l'ensemble des porteur·euses du projet réuni·es, puis reprise en atelier d'affinage : ce qui rassemble est nommé, ce qui reste à décider est rendu explicite. Une divergence n'y est pas un problème, c'est une information.",
+      traduire: "Les récits recueillis sont croisés par une analyse qualitative, qui met en évidence les convergences, les écarts et les mots partagés dont le sens diffère d'une personne à l'autre. Un outil numérique de positionnement, conçu pour la mission, rend ces écarts visibles et facilite la discussion. Cette lecture est restituée à l'ensemble des porteur·euses du projet réuni·es, puis reprise en atelier d'affinage : ce qui rassemble est nommé, ce qui reste à décider est rendu explicite. Une divergence n'y est pas un problème, c'est une information.",
       transmettre: "La mission aboutit à un cahier des charges programmatique et narratif : vision commune, valeurs, récit fondateur, principes directeurs, programme d'usages et d'espaces. Un document de référence, à relire avant chaque décision et à remettre aux concepteur·rices, artisan·es et partenaires qui donneront forme au projet.",
       outilsRecolter: ['Brief collectif', "Trame d'entretien", 'Entretiens individuels'],
-      outilsTraduire: ['Analyse qualitative', "Restitution et atelier d'affinage"],
+      outilsTraduire: ['Analyse qualitative', 'Outil de positionnement', "Restitution et atelier d'affinage"],
       outilsTransmettre: ['Cahier des charges narratif'],
       lectures: [
         { auteur: 'Maurice Halbwachs', oeuvre: 'Les Cadres sociaux de la mémoire', annee: '1925', note: "On ne se souvient jamais seul : une mémoire individuelle prend toujours appui sur un groupe. La mission part des histoires de chacun·e pour faire apparaître ce qui les relie — y compris les mots partagés dont le sens diffère d'une personne à l'autre." },
@@ -647,6 +727,10 @@ class Component extends DCLogic {
         { auteur: 'Janine Altounian', oeuvre: "L'Effacement des lieux", annee: '2019', note: "Fille de rescapés du génocide arménien, Janine Altounian interroge ce que deviennent les mémoires quand les lieux eux-mêmes ont été effacés, et le travail de traduction qui permet aux héritier·es de les transmettre, souvent sur plusieurs générations." },
         { auteur: 'Edward T. Hall', oeuvre: 'La Dimension cachée', annee: '1966 · trad. 1971', note: "La proxémie : chaque culture habite un monde sensoriel différent, et l'espace façonne ses habitant·es autant qu'il est façonné par eux. Lire une empreinte suppose d'en partager le langage culturel." },
       ],
+      galerie: [
+        { src: 'public/images/projets/galerie-fragilite-schemas-1.webp', legende: "Planche de recherche : reconnaissance de soi, reconnaissance sociale et mémoire collective.", plein: true },
+        { src: 'public/images/projets/galerie-fragilite-schemas-2.webp', legende: "Schémas des conséquences du silence sur l'origine d'une empreinte traumatique, et de son non-traitement sur les générations héritières.", plein: true },
+      ],
     },
     {
       titre: 'Héritage(s)',
@@ -656,14 +740,21 @@ class Component extends DCLogic {
       annees: '2022',
       categorie: 'Projet de diplôme',
       contexte: "Dispositif itinérant de collecte des mémoires familiales liées à la Guerre d'Algérie, conçu pour les lycées marseillais — ville où deux tiers des habitant·es ont un lien avec l'Algérie sur trois générations. Plutôt qu'un lieu de mémoire, le dispositif se veut un lieu de collecte des mémoires : léger, éphémère, où la mémoire collective se construit avec celles et ceux qui la portent, plutôt que d'être fixée d'en haut.",
+      credits: "Pourquoi devrions-nous porter le poids d'un acte historique révolu auquel nous n'avons pas pris part ? Pourquoi en sentons-nous la responsabilité ? Comment, lorsque l'État n'agit pas, pouvons-nous nous libérer de ce poids sans pour autant oublier ?",
       recolter: "Réunir les récits avant de produire les formes. Héritage(s) s'appuie sur un travail de collecte mené auprès des élèves, des enseignant·es, des familles et des témoins afin de faire émerger une mémoire située, multiple et parfois contradictoire.",
-      traduire: "Le projet transforme cette matière en un parcours pédagogique fondé sur les temporalités de la transmission. Chaque séquence — apprendre, rassembler, témoigner, se reconnaître — engage de nouveaux acteurs et fait évoluer la mémoire, non comme un contenu figé, mais comme une construction collective. Au fil de ce processus, les participant·es élaborent une carte sensible mémorielle qui accompagne le parcours et révèle les liens entre leurs récits.",
-      transmettre: "La diffusion constitue une nouvelle étape du projet plutôt qu'un aboutissement. En partageant les récits produits, Héritage(s) prolonge la transmission au-delà du cadre scolaire et fait de chaque participant un potentiel passeur de mémoire.",
+      traduire: "Le projet transforme cette matière en un parcours pédagogique fondé sur les temporalités de la transmission. Chaque séquence — apprendre, rassembler, témoigner, se reconnaître — engage de nouveaux acteurs et fait évoluer la mémoire, non comme un contenu figé, mais comme une construction collective. Au fil de ce processus, les participant·es élaborent une carte sensible mémorielle qui accompagne le parcours et révèle les liens entre leurs récits. L'espace d'accueil s'inspire des architectures vernaculaires d'Alger et de Marseille : pour que la parole se libère en sécurité, il doit porter des codes reconnus.",
+      transmettre: "Diffuser, cinquième et dernière séquence, constitue une nouvelle étape du projet plutôt qu'un aboutissement. En partageant les récits produits, Héritage(s) prolonge la transmission au-delà du cadre scolaire et fait de chaque participant un potentiel passeur de mémoire.",
       lectures: [
         { auteur: 'Pierre Nora', oeuvre: 'Les Lieux de mémoire', annee: '1984—1992', note: "Pour Pierre Nora, les sociétés modernes ne vivent plus dans la mémoire : elles la fabriquent, à travers des lieux de mémoire portés par l'histoire et l'État. Héritage(s) en prend le contre-pied : un lieu léger, itinérant, où la mémoire se collecte plutôt qu'elle ne se fixe." },
         { auteur: 'Maurice Halbwachs', oeuvre: 'Les Cadres sociaux de la mémoire', annee: '1925', note: "On ne se souvient jamais seul : un souvenir ne tient que s'il s'inscrit dans des cadres partagés — un langage, un temps, un espace. Pour les héritages de la guerre d'Algérie, ces cadres font souvent défaut ; le parcours cherche à les recréer, le temps de la transmission." },
         { auteur: 'Raphaëlle Branche', oeuvre: "« Papa, qu'as-tu fait en Algérie ? » Enquête sur un silence familial", annee: '2020', note: "À partir d'une vaste enquête auprès des familles d'appelés, l'historienne montre comment le silence sur la guerre s'est noué dès le conflit, puis transformé d'une génération à l'autre. Héritage(s) part de ces silences pour ouvrir la parole." },
         { auteur: 'Janine Altounian', oeuvre: "L'Effacement des lieux", annee: '2019', note: "Quand les lieux d'une histoire ont été effacés, sa mémoire passe par un travail de traduction mené par les héritier·es. Le parcours invite les élèves à devenir, à leur tour, les traducteur·rices de ce qu'ils et elles ont reçu." },
+      ],
+      galerie: [
+        { src: 'public/images/projets/galerie-heritages-dispositif.webp', legende: "Le dispositif et ses cinq séquences : apprendre, rassembler, témoigner, se reconnaître, diffuser.", plein: true },
+        { src: 'public/images/projets/galerie-heritages-parcours.webp', legende: "Le parcours, et la production en famille de cartes mémorielles sensibles.", plein: true },
+        { src: 'public/images/projets/galerie-heritages-entretiens.webp', legende: "Le procédé des entretiens multi-générationnels : une étape quantitative, une étape qualitative.", plein: false },
+        { src: 'public/images/projets/galerie-heritages-vernaculaire.webp', legende: "Architectures vernaculaires d'Alger et de Marseille, et objets types.", plein: false },
       ],
     },
     {
@@ -685,6 +776,10 @@ class Component extends DCLogic {
         { auteur: 'Vinciane Despret', oeuvre: 'Au bonheur des morts', annee: '2015', note: "Une relation active et inventive entre les vivant·es et leurs disparu·es, qui passe par des objets, des signes, des gestes. Les portraits sensibles des aïeul·es prolongent cette co-présence." },
         { auteur: 'Janine Altounian', oeuvre: "L'Effacement des lieux", annee: '2019', note: "Un héritage ne se reçoit pas passivement : il doit être approprié, traduit. Récolte(s) donne aux familles des outils pour ce travail, à partir de ce qui reste — objets, documents, récits." },
       ],
+      galerie: [
+        { src: 'public/images/projets/galerie-recoltes-portraits.webp', legende: "Portraits sensibles des aïeul·es, reconstruits à travers leurs objets, leurs gestes et leurs histoires.", plein: true },
+        { src: 'public/images/projets/galerie-recoltes-inventaire.webp', legende: "Le système d'inventaire des artéfacts collectés.", plein: true },
+      ],
     },
     {
       titre: 'Petit Poucet',
@@ -692,20 +787,28 @@ class Component extends DCLogic {
       sansPhoto: true,
       annees: '2020',
       categorie: 'Système de gouvernance & agriculture urbaine',
-      contexte: "Réalisation d'un système de mise en réseau de pépinières voisines, fonctionnant sur le principe du troc, pour un appel à projets de la Ville de Paris. Le toit d'un immeuble donnant sur le métro aérien de Stalingrad — à accès privatif imposé, programme centré sur la culture — n'en est que le support : le véritable sujet est le système qu'il permet de faire tenir.",
+      contexte: "Un appel à projets de la Ville de Paris, sur le toit d'un immeuble donnant sur le métro aérien de Stalingrad — à accès privatif imposé, programme centré sur la culture. Le toit n'en est que le support : le véritable sujet est un système de pépinières voisines mises en réseau, fonctionnant sur le principe du troc.",
       recolter: "Cartographie du quartier : recensement des jardins partagés existants, dont un né quelques années plus tôt un peu plus bas sur le boulevard, et des contraintes du site (accès privatif, programme culturel imposé par la Ville).",
       traduire: "Cette cartographie a fait émerger un principe de gouvernance plutôt qu'un plan d'aménagement : auto-gestion par un comité d'habitant·es inscrit·es à une association, vote pour le choix des plantations et l'admission de nouveaux jardiniers-habitant·es, échange de graines et de terre entre toits par le troc plutôt que par l'achat.",
       transmettre: "Une architecture support a été proposée pour rendre ce système possible — serre, bacs de culture, salle de comité — mais la production excédentaire donnée en mairie et la formation de volontaires en service civique comptent tout autant que l'espace : le livrable central reste le protocole de gouvernance, reproductible sur d'autres toits.",
+      galerie: [
+        { src: 'public/images/projets/galerie-petit-poucet-axo.webp', legende: "Le réseau des toits et des pépinières voisines.", plein: true },
+      ],
     },
     {
       titre: 'Le Vent du Changement',
       slug: 'vent-du-changement',
       annees: '2019',
       categorie: 'Scénographie & médiation · Théâtre de la ville de Sèvres',
-      contexte: "Réalisation de la scénographie et de la signalétique générale d'un festival, sur le thème d'un monde post-apocalyptique et à budget minimal, encadrée par l'Atelier CRAFT (studio de scénographie parisien) — pour un festival au prix d'entrée participatif.",
+      contexte: "Un festival au prix d'entrée participatif, au Théâtre de la ville de Sèvres, sur le thème d'un monde post-apocalyptique et à budget minimal. Projet encadré par l'Atelier CRAFT, studio de scénographie parisien.",
       recolter: "Le postulat du festival : un prix d'entrée libre, laissé au don. Le sujet à traiter n'était donc pas un décor, mais une question — comment rendre visible ce qu'un don représente, pour que le public en perçoive le poids réel plutôt qu'un geste abstrait.",
       traduire: "L'enjeu du projet tenait tout entier dans cette traduction : donner une forme symbolique et mécanique à un don monétaire. Une urne interactive convertit chaque don en une bille, relâchée dans un système de moulins qui s'actionnent en série — le geste financier devient un geste physique, visible, démultiplié.",
       transmettre: "Le dispositif transforme chaque don en une séquence mécanique. Une bille parcourt un réseau de rails avant d'actionner trois moulins à vent, rendant perceptible la manière dont un geste individuel met en mouvement un système collectif.",
+      galerie: [
+        { src: 'public/images/projets/galerie-vent-festival.webp', legende: "Le dispositif pendant le festival.", plein: true },
+        { src: 'public/images/projets/galerie-vent-usages-1.webp', legende: "Mode d'emploi : le don devient une bille…", plein: false },
+        { src: 'public/images/projets/galerie-vent-usages-2.webp', legende: "… qui actionne les moulins, les uns après les autres.", plein: false },
+      ],
     },
   ];
 
@@ -724,8 +827,8 @@ class Component extends DCLogic {
       fichierLabel: 'Download the essay',
       fichier2Label: 'Download the manifesto',
       categorie: 'Research Chair · Research, editorial & production',
-      contexte: "The « Plasticité des Lieux de Vie » Chair, hosted by Strate École de Design and the Île-de-France Region within the regional programme « Construire au Futur, Habiter le Futur », explores a sensitive, systemic approach to territory through design.",
-      credits: "Involved as project manager, writer and graphic designer alongside Anne Bugugnani (Chair director), Sophie Rouay-Lambert and Martin Locret-Collet (lead researchers).",
+      contexte: "The « Plasticité des Lieux de Vie » Chair, hosted by Strate École de Design and the Île-de-France Region within the regional programme « Construire au Futur, Habiter le Futur », explores a sensitive, systemic approach to territory through design. Plasticity becomes a method: the inhabitant is the common thread of the territory, and the designer connects residents, institutions and housing stakeholders.",
+      credits: "A mission carried out alongside Anne Bugugnani (Chair director), Sophie Rouay-Lambert and Martin Locret-Collet (lead researchers).",
       schemasTitre: 'The four plasticities',
       schemas: [
         { titre: 'Relational plasticity', src: 'public/images/projets/plasticite-relationnelle.webp' },
@@ -735,7 +838,11 @@ class Component extends DCLogic {
       ],
       recolter: "Writing articles on exemplary projects illustrating the four plasticities identified by the Chair's research — relational, organisational, œconomic and technical — and editorial design of the website that brings them together.",
       traduire: "Design of the manifesto « La Fabrique de la Plasti-Cité », which formalises the Chair's method, together with the synthesis diagram linking the four plasticities to the designer's roles. This graphic and editorial translation makes operative a body of research until then scattered across seminars and individual contributions.",
-      transmettre: "Writing the through-line, selecting the speakers and producing the closing morning « Time as project material » (June 4th 2026) — bringing together three exemplary french studios : Atelier CRAFT, Bellastock and Vraiment Vraiment around the plastic method. Co-editor of the essay « Faire reliance pour Faire Plasticité », which carries that morning beyond the event itself.",
+      transmettre: "Production of the closing morning « Time as project material » (June 4th 2026), designed to connect law, architecture and design: the through-line, curation of the speakers — Olivier Jaspart, a lawyer specialising in the administrative law of the commons, Atelier CRAFT, Bellastock and Vraiment Vraiment —, preparing their talks, presentation and co-hosting. Co-editor of the essay « Faire reliance pour Faire Plasticité », which carries that morning beyond the event itself. The manifesto and the essay are published in open access.",
+      galerie: [
+        { src: 'public/images/projets/galerie-plasticite-matinee.webp', legende: "Closing morning « Time as project material », June 4th 2026.", plein: false },
+        { src: 'public/images/projets/galerie-plasticite-site.webp', legende: "The Chair's website, bringing together the articles on the four plasticities.", plein: false },
+      ],
     },
     veolia: {
       titre: 'Veolia — Head Office',
@@ -744,6 +851,9 @@ class Component extends DCLogic {
       recolter: "Twelve interviews with employees, supported by two days in the field — documenting uses as they are lived, rather than as the existing organisation prescribes them.",
       traduire: "This material was read across with the Atelier CRAFT team to identify the gaps between real uses and the current distribution of space, and to draw out principles for reorganisation.",
       transmettre: "Delivered as a strategic presentation built jointly with Atelier CRAFT, setting the basis for reworking the head office. Ongoing.",
+      galerie: [
+        { src: 'public/images/projets/galerie-veolia-usages.webp', legende: "Working document: reading uses floor by floor.", plein: false },
+      ],
     },
     'mina-zayed': {
       titre: 'Mina Zayed',
@@ -755,19 +865,46 @@ class Component extends DCLogic {
       lectures: [
         { auteur: 'Françoise Zonabend', oeuvre: 'La Mémoire longue', annee: '1980', note: "A long memory can be read in places and passes from one generation to the next. The accounts of the port's long-standing residents, fishers and traders carry part of it." },
       ],
+      galerie: [
+        { src: 'public/images/projets/galerie-mina-zayed-terrain.webp', legende: "Interviews and filming, Abu Dhabi, 2024. © Cutwork", plein: true },
+      ],
+    },
+    commune: {
+      titre: 'Commune',
+      categorie: 'Research & interior design',
+      credits: "A mission carried out with Cutwork.",
+      contexte: "How can single-parent families be supported in finding a new sustainable balance? Commune is a coliving designed for them: single parents and their children share a home, between common spaces and spaces of their own.",
+      recolter: "Research and monitoring on new ways of living together and on the needs of single parents and their children. Uses are listed for three groups: children (reading, building, experimenting, hiding), parents (recharging, meeting, breaking isolation) and the whole family (learning, taking part, belonging).",
+      traduire: "These uses become spaces: places shared by everyone, and parallel worlds reserved for children or for parents. Liveable walls that hide nooks, a compact, modular typology to keep square metres to a minimum, and one palette for private and shared spaces, so that everyone feels at home everywhere.",
+      transmettre: "Final Look & Feel, then furniture, materials and equipment selected room by room: an existing, affordable furniture catalogue, to ease maintenance and lower costs, hacks and custom-made elements — poufs, porthole frames, a folding table, numbered signage. Layout of the whole.",
+      galerie: [
+        { src: 'public/images/projets/galerie-commune-studio.webp', legende: "A compact, modular typology. © Cutwork", plein: true },
+      ],
+    },
+    'rivp-cargo': {
+      titre: 'RIVP — Le Cargo',
+      categorie: 'Field research & interior design',
+      credits: "A mission carried out with Cutwork.",
+      contexte: "How can workspaces match the way we live today? The RIVP wanted to renew the interior layout, furniture and signage of its business premises — incubators, industrial buildings, craft workshops, business centres —, places with very different uses. The proposal was simulated at the Cargo, in Rosa Parks (Paris 19th).",
+      recolter: "Visits to six sites — Urban Lab, Métropole 19, the Cargo, Berlier, Réunion, Brûlon-Cîteaux — and an analysis of their shared spaces: the entrance, the cafeteria, the meeting room, the outdoors, the circulations, the manager's office. For each, one question: does the space lead to community?",
+      traduire: "The observations converge on one question: how can a RIVP community bring the neighbourhood to life? The concept answers through porosity — private floors for tenants, ground floors and rooftops open to residents and passers-by. The graphic language of the presentation, proposed alongside, gave the designs their form.",
+      transmettre: "A proposal at four scales, simulated at the Cargo: the neighbourhood, with a network of places that take part in local life; the building, between private floors and open spaces; furniture, a family of pieces and materials that are easy to install in existing spaces; signage, to ease micro-uses and bring coherence to very different premises.",
     },
     'unite-de-voisinage': {
       titre: 'The Neighbourhood Unit',
       categorie: 'Bouygues Immobilier commission · Collaborative design',
-      contexte: "A commission for a laboratory of spaces at neighbourhood scale, on the theme of transitional urbanism, for Bouygues Immobilier.",
+      contexte: "A commission for a laboratory of spaces at neighbourhood scale, on the theme of transitional urbanism, for Bouygues Immobilier: a co-design workshop between future neighbours, to counter vacancy and the obsolescence of square metres.",
       recolter: "A survey of everyday-use issues across four nested scales: the dwelling, the lobby, the shared ground floor, the street.",
       traduire: "Two principles guided the design — inclusive and adaptive — translated into a modular system (lighting tracks, movable partitions, reconfigurable furniture) that lets residents renew the shared spaces as their needs change.",
-      transmettre: "A 1:20 model and a co-creation catalogue were handed to future residents at a meeting held in the show flat, where each person chooses the uses of their own ground floor.",
+      transmettre: "A 1:20 model and a co-design booklet were handed to future residents at a meeting held in the show flat, where each person chooses the uses of their own ground floor.",
       lectures: [
         { auteur: 'Henri Lefebvre', oeuvre: 'Le Droit à la ville', annee: '1968', note: "The right of inhabitants to take part in shaping their living environment, not merely to occupy it. The project takes it as its premise: shared space is decided with those who will live in it." },
         { auteur: 'Michel de Certeau', oeuvre: "L'Invention du quotidien", annee: '1980', note: "Against the strategy of the one who designs, the tactics of those who dwell: use always invents. The modular system leaves room for that invention, reconfiguring as needs change." },
         { auteur: 'Edward T. Hall', oeuvre: 'The Hidden Dimension', annee: '1966', note: "Four distances — intimate, personal, social, public — echoing the project's four scales: the dwelling, the lobby, the ground floor, the street. And spatial needs that vary from one culture to another: hence an adjustable system rather than a norm." },
         { auteur: 'Maurice Halbwachs', oeuvre: 'La Mémoire collective', annee: '1950', note: "A group marks the places it inhabits, and those places help it hold together. In a new building nothing is shared yet: the ground floor chosen together becomes the first shared framework." },
+      ],
+      galerie: [
+        { src: 'public/images/projets/galerie-unite-maquette.webp', legende: "A model for laying out spaces through use.", plein: false },
       ],
     },
     empreintes: {
@@ -776,10 +913,10 @@ class Component extends DCLogic {
       categorie: 'Support mission · Narrative & programming',
       contexte: "Imprint(s) is a support mission for cultural projects that draw on collective memories. Starting from the personal and cultural histories of those who carry the project, it brings out a shared narrative, then translates it into a narrative brief and a programme of uses and spaces. From scattered stories to a shared imprint.",
       recolter: "The mission opens with a collective brief: a joint session to discover the project, its ecosystem and its values, set the scope of action and bring out shared intentions. An interview guide is then built from that brief and adjusted to each person. The interviews are held separately, along the same thread — personal history, cultural history, founding vision — to reach what is most personal in each one's ambitions and vision before anything is pooled.",
-      traduire: "The accounts gathered are read across through qualitative analysis, bringing out convergences, gaps, and the shared words that mean different things from one person to the next. This reading is presented to everyone carrying the project, together, then reworked in a refinement workshop: what unites is named, what remains to be decided is made explicit. A divergence here is not a problem; it is information.",
+      traduire: "The accounts gathered are read across through qualitative analysis, bringing out convergences, gaps, and the shared words that mean different things from one person to the next. A digital positioning tool, designed for the mission, makes these gaps visible and eases the discussion. This reading is presented to everyone carrying the project, together, then reworked in a refinement workshop: what unites is named, what remains to be decided is made explicit. A divergence here is not a problem; it is information.",
       transmettre: "The mission leads to a programmatic and narrative brief: shared vision, values, founding narrative, guiding principles, programme of uses and spaces. A reference document, to be reread before every decision and handed to the designers, craftspeople and partners who will give the project its form.",
       outilsRecolter: ['Collective brief', 'Interview guide', 'Individual interviews'],
-      outilsTraduire: ['Qualitative analysis', 'Restitution and refinement workshop'],
+      outilsTraduire: ['Qualitative analysis', 'Positioning tool', 'Restitution and refinement workshop'],
       outilsTransmettre: ['Narrative brief'],
       lectures: [
         { auteur: 'Maurice Halbwachs', oeuvre: 'Les Cadres sociaux de la mémoire', annee: '1925', note: "No one remembers alone: an individual memory always rests on a group. The mission starts from each person's history to bring out what connects them — including the shared words that mean different things from one person to the next." },
@@ -802,20 +939,31 @@ class Component extends DCLogic {
         { auteur: 'Janine Altounian', oeuvre: "L'Effacement des lieux", annee: '2019', note: "The daughter of survivors of the Armenian genocide, Janine Altounian asks what becomes of memories when the places themselves have been erased, and what work of translation lets heirs pass them on, often over several generations." },
         { auteur: 'Edward T. Hall', oeuvre: 'The Hidden Dimension', annee: '1966', note: "Proxemics: each culture inhabits a different sensory world, and space shapes its inhabitants as much as it is shaped by them. Reading an imprint means sharing its cultural language." },
       ],
+      galerie: [
+        { src: 'public/images/projets/galerie-fragilite-schemas-1.webp', legende: "Research board: self-recognition, social recognition and collective memory.", plein: true },
+        { src: 'public/images/projets/galerie-fragilite-schemas-2.webp', legende: "Diagrams of the consequences of silence about the origin of a traumatic imprint, and of leaving it unaddressed for the generations that inherit it.", plein: true },
+      ],
     },
     heritages: {
       titre: 'Héritage(s)',
       fichierLabel: 'Download the presentation',
       categorie: 'Graduation project',
       contexte: "A travelling device for gathering the family memories tied to the Algerian War, designed for secondary schools in Marseille — a city where two thirds of residents have a link to Algeria across three generations. Rather than a site of memory, the device is meant as a place for gathering memories: light, temporary, where collective memory is built with those who carry it rather than fixed from above.",
+      credits: "Why should we carry the weight of a bygone historical act in which we took no part? Why do we feel responsible for it? How, when the State does not act, can we free ourselves from this weight without forgetting?",
       recolter: "Bringing the accounts together before producing any form. Héritage(s) rests on collection work carried out with students, teachers, families and witnesses, in order to bring out a situated memory: multiple, and at times contradictory.",
-      traduire: "The project turns this material into a teaching path built on the temporalities of transmission. Each sequence — learning, gathering, testifying, recognising oneself — engages new participants and shifts the memory, not as fixed content but as a collective construction. Along the way, participants build a sensitive memory map that accompanies the path and reveals the links between their accounts.",
-      transmettre: "Circulation is a further stage of the project rather than its conclusion. By sharing the accounts produced, Héritage(s) extends transmission beyond the school and makes every participant a potential carrier of memory.",
+      traduire: "The project turns this material into a teaching path built on the temporalities of transmission. Each sequence — learning, gathering, testifying, recognising oneself — engages new participants and shifts the memory, not as fixed content but as a collective construction. Along the way, participants build a sensitive memory map that accompanies the path and reveals the links between their accounts. The welcoming space draws on the vernacular architectures of Algiers and Marseille: for speech to be freed safely, it has to carry recognised codes.",
+      transmettre: "Spreading, the fifth and last sequence, is a further stage of the project rather than its conclusion. By sharing the accounts produced, Héritage(s) extends transmission beyond the school and makes every participant a potential carrier of memory.",
       lectures: [
         { auteur: 'Pierre Nora', oeuvre: 'Les Lieux de mémoire', annee: '1984—1992', note: "For Pierre Nora, modern societies no longer live within memory: they manufacture it, through sites of memory carried by history and the State. Héritage(s) takes the opposite path: a light, travelling place where memory is gathered rather than fixed." },
         { auteur: 'Maurice Halbwachs', oeuvre: 'Les Cadres sociaux de la mémoire', annee: '1925', note: "No one remembers alone: a memory only holds if it fits within shared frameworks — a language, a time, a space. For the legacies of the Algerian War, those frameworks are often missing; the path sets out to rebuild them, for the time of transmission." },
         { auteur: 'Raphaëlle Branche', oeuvre: "« Papa, qu'as-tu fait en Algérie ? » Enquête sur un silence familial", annee: '2020', note: "Drawing on a wide survey of conscripts' families, the historian shows how silence about the war took hold during the conflict itself, then shifted from one generation to the next. Héritage(s) starts from those silences to open up speech." },
         { auteur: 'Janine Altounian', oeuvre: "L'Effacement des lieux", annee: '2019', note: "When the places of a history have been erased, its memory passes through a work of translation carried out by the heirs. The path invites students to become, in turn, translators of what they have received." },
+      ],
+      galerie: [
+        { src: 'public/images/projets/galerie-heritages-dispositif.webp', legende: "The device and its five sequences: learning, gathering, testifying, recognising oneself, spreading.", plein: true },
+        { src: 'public/images/projets/galerie-heritages-parcours.webp', legende: "The path, and families producing sensitive memory maps.", plein: true },
+        { src: 'public/images/projets/galerie-heritages-entretiens.webp', legende: "The multi-generational interview process: a quantitative step, a qualitative step.", plein: false },
+        { src: 'public/images/projets/galerie-heritages-vernaculaire.webp', legende: "Vernacular architectures of Algiers and Marseille, and typical objects.", plein: false },
       ],
     },
     recoltes: {
@@ -834,22 +982,34 @@ class Component extends DCLogic {
         { auteur: 'Vinciane Despret', oeuvre: 'Au bonheur des morts', annee: '2015', note: "An active, inventive relationship between the living and their dead, carried by objects, signs and gestures. The sensitive portraits of forebears extend this co-presence." },
         { auteur: 'Janine Altounian', oeuvre: "L'Effacement des lieux", annee: '2019', note: "An inheritance is not received passively: it has to be appropriated, translated. Récolte(s) gives families tools for that work, starting from what remains — objects, documents, accounts." },
       ],
+      galerie: [
+        { src: 'public/images/projets/galerie-recoltes-portraits.webp', legende: "Sensitive portraits of forebears, rebuilt through their objects, gestures and stories.", plein: true },
+        { src: 'public/images/projets/galerie-recoltes-inventaire.webp', legende: "The inventory system for collected artefacts.", plein: true },
+      ],
     },
     'petit-poucet': {
       titre: 'Petit Poucet',
       categorie: 'Governance system & urban agriculture',
-      contexte: "A system linking neighbouring nurseries through barter, developed for a City of Paris call for projects. The roof of a building overlooking the elevated metro at Stalingrad — private access imposed, a culture-centred programme — is only its support: the real subject is the system it allows to hold together.",
+      contexte: "A City of Paris call for projects, on the roof of a building overlooking the elevated metro at Stalingrad — private access imposed, a culture-centred programme. The roof is only the support: the real subject is a network of neighbouring nurseries working through barter.",
       recolter: "Mapping the neighbourhood: a survey of the existing community gardens, including one started a few years earlier further down the boulevard, and of the site's constraints (private access, cultural programme imposed by the City).",
       traduire: "This mapping brought out a principle of governance rather than a development plan: self-management by a committee of residents registered with an association, votes on what to plant and on admitting new resident-gardeners, exchange of seeds and soil between roofs through barter rather than purchase.",
       transmettre: "A supporting architecture was proposed to make the system possible — greenhouse, growing beds, committee room — but the surplus produce given to the town hall and the training of civic-service volunteers matter just as much as the space: the central deliverable remains the governance protocol, reproducible on other roofs.",
+      galerie: [
+        { src: 'public/images/projets/galerie-petit-poucet-axo.webp', legende: "The network of rooftops and neighbouring nurseries.", plein: true },
+      ],
     },
     'vent-du-changement': {
       titre: 'The Wind of Change',
       categorie: 'Scenography & mediation · Théâtre de la ville de Sèvres',
-      contexte: "Scenography and general signage for a festival on the theme of a post-apocalyptic world, on a minimal budget, supervised by Atelier CRAFT (a Paris scenography studio) — for a festival with pay-what-you-want entry.",
+      contexte: "A pay-what-you-want festival at the Théâtre de la ville de Sèvres, on the theme of a post-apocalyptic world and on a minimal budget. A project supervised by Atelier CRAFT, a Paris scenography studio.",
       recolter: "The festival's premise: entry left to donation. The subject was therefore not a set, but a question — how to make visible what a donation represents, so that the audience feels its real weight rather than an abstract gesture.",
       traduire: "The whole project rested on that translation: giving symbolic and mechanical form to a monetary gift. An interactive collection box converts each donation into a ball, released into a system of mills that fire in series — the financial gesture becomes physical, visible, multiplied.",
       transmettre: "The device turns each donation into a mechanical sequence. A ball travels a network of rails before driving three windmills, making perceptible the way an individual gesture sets a collective system in motion.",
+      galerie: [
+        { src: 'public/images/projets/galerie-vent-festival.webp', legende: "The device during the festival.", plein: true },
+        { src: 'public/images/projets/galerie-vent-usages-1.webp', legende: "How it works: a donation becomes a marble…", plein: false },
+        { src: 'public/images/projets/galerie-vent-usages-2.webp', legende: "… which sets the windmills turning, one after the other.", plein: false },
+      ],
     },
   };
 
@@ -1047,14 +1207,33 @@ class Component extends DCLogic {
           photoMinH: '440px',
           photoRatio: 'auto',
           mediaWrapStyle: (!!cp.lien || fichierOk || fichier2Ok || !!cp.video || !!cp.kit) ? '' : 'margin-left:18%;max-width:min(820px,82%)',
-          hasCredits: !!cp.credits,
+          hasCredits: !!cp.credits, hasCreditPhoto: !!cp.creditPhoto && !cp.sansPhoto,
           hasYoutube: !!cp.youtube, youtubeSrc: cp.youtube ? 'https://www.youtube-nocookie.com/embed/' + cp.youtube + '?rel=0' : '',
+          galerie: (cp.galerie || []).map(g => ({ ...g, col: g.plein ? '1 / -1' : 'auto' })), hasGalerie: !!(cp.galerie && cp.galerie.length),
           schemas: cp.schemas || [], hasSchemas: !!(cp.schemas && cp.schemas.length), schemasTitre: cp.schemasTitre || '' };
       })(),
       prevProject: (() => { const i = (projectIndex - 1 + data.length) % data.length; return { titre: data[i].titre, onClick: () => this.go('fiche', i) }; })(),
       nextProject: (() => { const i = (projectIndex + 1) % data.length; return { titre: data[i].titre, onClick: () => this.go('fiche', i) }; })(),
       goHome: () => this.go('home'),
       goProjets: () => this.go('projets'),
+      explorations: lang === 'en' ? [
+        { annee: '2025', titre: "SOS Racisme, popular education designer", texte: "Design and production of participatory workshops for children aged 8 to 12, raising awareness of the fight against racism at school, for the town of Sarcelles." },
+        { annee: '2024', titre: "« Discrimination against Travellers », Ancrages", texte: "A one-week training course in Marseille on the discrimination faced by Travellers, through the lenses of history, anthropology, sociology and law." },
+        { annee: '2021', titre: "Patient-carer workshops, ICM and Pitié-Salpêtrière", texte: "Design and facilitation of workshops between patients and carers on preventing epileptic seizures at school." },
+        { annee: '2020', titre: "« What future for ski resorts? »", texte: "Master Design & Anthropocene, Strate Lyon and ESC. A research commission from the Auvergne-Rhône-Alpes Region: exploring Mont-Dore and interviewing elected officials, workers and residents." },
+        { annee: '2020', titre: "Integration paths, Institut Catholique de Paris", texte: "Graphic mapping of the professional integration paths of Cameroonian immigrants in France, based on interviews by a doctoral student." },
+        { annee: '2018', titre: "« Community in exile »", texte: "Facilitating encounters in an Aurore refugee centre in Seine-Saint-Denis and building a shared mobile kitchen together." },
+        { annee: '2017', titre: "« The Winning Girl »", texte: "Running and mediating a two-day workshop with secondary-school girls on the opportunities the working world offers women." },
+      ] : [
+        { annee: '2025', titre: "SOS Racisme, designer en éducation populaire", texte: "Design et production d'ateliers participatifs pour les enfants de 8 à 12 ans, de sensibilisation à la lutte contre le racisme en milieu scolaire, pour la ville de Sarcelles." },
+        { annee: '2024', titre: "« Discriminations des gens du voyage », Ancrages", texte: "Formation d'une semaine à Marseille sur les discriminations subies par les gens du voyage, sous les prismes de l'histoire, de l'anthropologie, de la sociologie et du droit." },
+        { annee: '2021', titre: "Ateliers patient·es-soignant·es, ICM et Pitié-Salpêtrière", texte: "Conception et animation d'ateliers entre patient·es et soignant·es sur la prévention des crises d'épilepsie en milieu scolaire." },
+        { annee: '2020', titre: "« Quel avenir pour les stations de ski ? »", texte: "Master Design & Anthropocène, Strate Lyon et ESC. Commande de recherche de la Région Auvergne-Rhône-Alpes : exploration du Mont-Dore et entretiens avec élu·es, actif·ves et habitant·es." },
+        { annee: '2020', titre: "Parcours d'insertion, Institut Catholique de Paris", texte: "Schématisation graphique des parcours d'insertion professionnelle d'immigré·es camerounais·es en France, d'après des entretiens menés par une doctorante." },
+        { annee: '2018', titre: "« Collectivité en exil »", texte: "Animation de rencontres dans un centre de réfugié·es Aurore en Seine-Saint-Denis et construction collaborative d'une cuisine mobile et partagée." },
+        { annee: '2017', titre: "« The Winning Girl »", texte: "Animation et médiation d'un workshop de deux jours avec des collégiennes, sur les possibilités qu'offre le monde professionnel aux femmes." },
+      ],
+      savoirFaire: lang === 'en' ? 'Qualitative research · Workshop facilitation & co-design · Service design · Teaching & transmission · Project management · Event production · Client & team relations · Writing & editing · Graphic identity & websites · Photography, video · Sewing · Drawing' : "Recherche qualitative · Animation d'ateliers & co-conception · Design de services · Enseignement & transmission · Gestion de projet · Production événementielle · Relation clients & équipes · Écriture & édition · Identité graphique & sites web · Photographie, vidéo · Couture · Dessin",
       enseignement: (lang === 'en' ? this.enseignementEN : [
         { titre: 'Espace Sensible', meta: 'Licence 3 · Strate École de Design · 2025, 2026',
           texte: "La relation entre espace et émotion vécue. Par un travail de maquettage en mono-matière, les étudiant·es construisent un quartier où chaque usage correspond à une émotion, et chaque émotion à une forme d'espace." },
