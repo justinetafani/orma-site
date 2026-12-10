@@ -33,6 +33,8 @@
       [data-m="nav"] { flex: 0 0 100% !important; max-width: none !important;
         margin: 2px 0 0 !important; justify-content: space-between !important; font-size: 17px !important; }
       [data-rail] { display: none !important; }
+      [data-m="projnav"] p:first-child { font-size: 10.5px !important; letter-spacing: 0.06em !important; }
+      [data-m="projnav"] p:last-child { font-size: 15px !important; }
 
       [data-m="pad"] { padding-left: 20px !important; padding-right: 20px !important;
         padding-top: 28px !important; padding-bottom: 72px !important; }
@@ -62,8 +64,10 @@
       [data-m="pstat"] { max-width: 100% !important; }
       [data-m="c2"] { column-count: 1 !important; margin-top: 28px !important; max-width: 100% !important; }
 
-      [data-m="fphoto"] { height: auto !important; margin-bottom: 40px !important; }
-      [data-m="fphoto"] img { height: auto !important; aspect-ratio: 3 / 2; }
+      [data-m="fmwrap"] { margin-left: 0 !important; max-width: 100% !important; }
+      [data-m="fmedia"] { grid-template-columns: minmax(0,1fr) !important; margin-bottom: 36px !important; }
+      [data-m="fmphoto"] { min-height: 0 !important; aspect-ratio: 3 / 2 !important; }
+      [data-m="schemas"] { grid-template-columns: 1fr !important; }
 
       [data-m="fpad"] { padding: 22px 20px 26px !important; margin-top: 8px !important; border-color: #dddddd !important; }
       [data-m="fpad"] svg { width: 64px !important; margin-bottom: 10px !important; }
@@ -309,50 +313,46 @@
       <span style="font-family:'Archivo',sans-serif;font-size:13px;letter-spacing:0.04em;cursor:pointer" onClick="{{ goProjets }}">← {{ t.navProjets }}</span>
       <h1 data-reveal="" style="font-family:'Archivo',sans-serif;font-weight:500;font-size:36px;letter-spacing:0.07em;text-transform:uppercase;margin:36px 0 56px">{{ currentProject.titre }}</h1>
 
-      <div data-m="indent" style="margin-left:18%;max-width:min(820px,82%)">
+      <div data-m="fmwrap" style="{{ currentProject.mediaWrapStyle }}">
       <p style="font-family:'Archivo',sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:#777777;margin:0 0 26px">{{ currentProject.sousTitre }}</p>
+      <sc-if value="{{ currentProject.hasMedia }}">
+      <div data-m="fmedia" data-reveal="" style="display:grid;grid-template-columns:{{ currentProject.mediaCols }};gap:16px;margin:0 0 48px;align-items:stretch">
+        <sc-if value="{{ currentProject.hasPhoto }}">
+        <div data-m="fmphoto" style="position:relative;min-height:{{ currentProject.photoMinH }};aspect-ratio:{{ currentProject.photoRatio }};overflow:hidden;background:#F2F1EE">
+          <sc-for list="{{ fichePhotos }}" as="ph" hint-placeholder-count="1">
+            <img src="{{ ph.src }}" alt="{{ ph.alt }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+          </sc-for>
+        </div>
+        </sc-if>
+        <sc-if value="{{ currentProject.hasActions }}">
+        <div data-m="fmcards" style="display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{ currentProject.cartes }}" as="c" hint-placeholder-count="2">
+            <a data-group="" href="{{ c.href }}" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;border:1px solid #111111;color:#111111;text-decoration:none;background:#FFFFFF">
+              <sc-if value="{{ c.hasVisuel }}">
+                <span style="display:block;position:relative;aspect-ratio:16/9;background:#F2F1EE;border-bottom:1px solid #111111;overflow:hidden">
+                  <img src="{{ c.visuel }}" alt="{{ c.label }}" loading="lazy" data-hover-style="transform:scale(1.04)" style="position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);object-fit:contain;transition:transform 620ms cubic-bezier(.22,.61,.36,1)">
+                </span>
+              </sc-if>
+              <span style="display:flex;align-items:center;gap:12px;font-family:'Archivo',sans-serif;font-size:12px;letter-spacing:0.09em;text-transform:uppercase;padding:13px 18px"><span data-hover-style="{{ c.hover }}" style="width:6px;height:6px;border-radius:50%;background:#111111;flex:0 0 auto;transition:transform 420ms cubic-bezier(.22,.61,.36,1)"></span>{{ c.label }}</span>
+            </a>
+          </sc-for>
+        </div>
+        </sc-if>
+      </div>
+      </sc-if>
+      </div>
+
+      <div data-m="indent" style="margin-left:18%;max-width:min(820px,82%)">
       <p data-reveal="" style="font-size: 19px; line-height: 1.6; text-align: justify; margin: 0 0 28px; font-weight: 700">{{ currentProject.contexte }}</p>
-      <sc-if value="{{ currentProject.hasActions }}">
-      <div data-reveal="" style="display:flex;flex-wrap:wrap;gap:12px;margin:0 0 48px">
-      <sc-if value="{{ currentProject.hasLien }}">
-        <a data-group="" href="{{ currentProject.lien }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:12px;font-family:'Archivo',sans-serif;font-size:12px;letter-spacing:0.09em;text-transform:uppercase;color:#111111;text-decoration:none;border:1px solid #111111;padding:13px 20px">
-          <span data-hover-style="transform:translateX(4px)" style="width:6px;height:6px;border-radius:50%;background:#111111;transition:transform 420ms cubic-bezier(.22,.61,.36,1)"></span>{{ currentProject.lienLabel }}
-        </a>
+      <sc-if value="{{ currentProject.hasCredits }}">
+      <p data-reveal="" style="font-size:18px;line-height:1.6;text-align:justify;margin:-12px 0 28px;color:#333333">{{ currentProject.credits }}</p>
       </sc-if>
-      <sc-if value="{{ currentProject.hasVideo }}">
-        <a data-group="" href="{{ currentProject.video }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:12px;font-family:'Archivo',sans-serif;font-size:12px;letter-spacing:0.09em;text-transform:uppercase;color:#111111;text-decoration:none;border:1px solid #111111;padding:13px 20px">
-          <span data-hover-style="transform:translateX(4px)" style="width:6px;height:6px;border-radius:50%;background:#111111;transition:transform 420ms cubic-bezier(.22,.61,.36,1)"></span>{{ currentProject.videoLabel }}
-        </a>
-      </sc-if>
-      <sc-if value="{{ currentProject.hasFichier }}">
-        <a data-group="" href="{{ currentProject.fichier }}" style="display:inline-flex;align-items:center;gap:12px;font-family:'Archivo',sans-serif;font-size:12px;letter-spacing:0.09em;text-transform:uppercase;color:#111111;text-decoration:none;border:1px solid #111111;padding:13px 20px" target="_blank" rel="noopener noreferrer">
-          <span data-hover-style="transform:translateY(3px)" style="width:6px;height:6px;border-radius:50%;background:#111111;transition:transform 420ms cubic-bezier(.22,.61,.36,1)"></span>{{ currentProject.fichierLabel }}
-        </a>
-      </sc-if>
-      <sc-if value="{{ currentProject.hasFichier2 }}">
-        <a data-group="" href="{{ currentProject.fichier2 }}" style="display:inline-flex;align-items:center;gap:12px;font-family:'Archivo',sans-serif;font-size:12px;letter-spacing:0.09em;text-transform:uppercase;color:#111111;text-decoration:none;border:1px solid #111111;padding:13px 20px" target="_blank" rel="noopener noreferrer">
-          <span data-hover-style="transform:translateY(3px)" style="width:6px;height:6px;border-radius:50%;background:#111111;transition:transform 420ms cubic-bezier(.22,.61,.36,1)"></span>{{ currentProject.fichier2Label }}
-        </a>
-      </sc-if>
-      <sc-if value="{{ currentProject.hasKit }}">
-        <a data-group="" href="{{ currentProject.kit }}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:12px;font-family:'Archivo',sans-serif;font-size:12px;letter-spacing:0.09em;text-transform:uppercase;color:#111111;text-decoration:none;border:1px solid #111111;padding:13px 20px">
-          <span data-hover-style="transform:translateY(3px)" style="width:6px;height:6px;border-radius:50%;background:#111111;transition:transform 420ms cubic-bezier(.22,.61,.36,1)"></span>{{ t.kitComplet }}
-        </a>
-      </sc-if>
+      <sc-if value="{{ currentProject.hasYoutube }}">
+      <div data-reveal="" style="position:relative;aspect-ratio:16/9;background:#111111;margin:8px 0 56px">
+        <iframe src="{{ currentProject.youtubeSrc }}" title="{{ currentProject.titre }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
       </div>
       </sc-if>
-
-      <sc-if value="{{ currentProject.hasPhoto }}">
-      <div data-m="fphoto" data-reveal="" style="display: block; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr); grid-template-rows: minmax(0,1fr) minmax(0,1fr); gap: 12px; height: 440px; margin-bottom: 56px">
-        
-        
-        
-        <sc-for list="{{ fichePhotos }}" as="ph" hint-placeholder-count="1">
-          <img src="{{ ph.src }}" alt="{{ ph.alt }}" loading="lazy" style="grid-column:2 / 4;width:100%;height:100%;object-fit:cover;display:block">
-        </sc-for>
-      </div>
-      </sc-if>
-
+      <div style="height:28px"></div>
       <div style="display:flex;flex-direction:column;gap:44px">
         <div data-reveal="" data-group="" style="position:relative;border-top:1px solid #111111;padding-top:24px">
           <span data-hover-style="transform:translateX(12px)" style="position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:#111111;transition:transform 480ms cubic-bezier(.22,.61,.36,1)"></span>
@@ -391,6 +391,21 @@
           </sc-if>
         </div>
       </div>
+      <sc-if value="{{ currentProject.hasSchemas }}">
+        <div data-reveal="" style="margin-top:56px;border-top:1px solid #111111;padding-top:24px">
+          <p style="font-family:'Archivo',sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:#777777;margin:0 0 22px">{{ currentProject.schemasTitre }}</p>
+          <div data-m="schemas" style="display:grid;grid-template-columns:1fr 1fr;gap:28px 24px">
+            <sc-for list="{{ currentProject.schemas }}" as="sc" hint-placeholder-count="4">
+              <a href="{{ sc.src }}" target="_blank" rel="noopener noreferrer" style="display:block;color:#111111;text-decoration:none">
+                <span style="display:block;position:relative;aspect-ratio:1/1;background:#FFFFFF;border:1px solid #E7E1D4;overflow:hidden">
+                  <img src="{{ sc.src }}" alt="{{ sc.titre }}" loading="lazy" style="position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);object-fit:contain">
+                </span>
+                <span style="display:block;margin-top:10px;font-family:'Archivo',sans-serif;font-size:12px;letter-spacing:0.08em;text-transform:uppercase">{{ sc.titre }}</span>
+              </a>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
       <sc-if value="{{ currentProject.hasLectures }}">
         <div data-reveal="" style="margin-top:56px;border-top:1px solid #111111;padding-top:24px">
           <p style="font-family:'Archivo',sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:#777777;margin:0 0 22px">{{ t.lectures }}</p>
@@ -417,6 +432,16 @@
           </sc-if>
         </div>
       </sc-if>
+      <nav data-m="projnav" data-reveal="" style="margin-top:88px;border-top:1px solid #111111;padding-top:28px;display:flex;justify-content:space-between;gap:32px">
+        <div data-group="" onClick="{{ prevProject.onClick }}" style="cursor:pointer;max-width:45%">
+          <p style="font-family:'Archivo',sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:#777777;margin:0 0 10px;white-space:nowrap"><span data-hover-style="transform:translateX(-6px)" style="display:inline-block;transition:transform 420ms cubic-bezier(.22,.61,.36,1)">←</span>&nbsp;&nbsp;{{ t.precedent }}</p>
+          <p style="font-family:'Archivo',sans-serif;font-weight:500;font-size:17px;letter-spacing:0.06em;text-transform:uppercase;margin:0">{{ prevProject.titre }}</p>
+        </div>
+        <div data-group="" onClick="{{ nextProject.onClick }}" style="cursor:pointer;max-width:45%;text-align:right">
+          <p style="font-family:'Archivo',sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:#777777;margin:0 0 10px;white-space:nowrap">{{ t.suivant }}&nbsp;&nbsp;<span data-hover-style="transform:translateX(6px)" style="display:inline-block;transition:transform 420ms cubic-bezier(.22,.61,.36,1)">→</span></p>
+          <p style="font-family:'Archivo',sans-serif;font-weight:500;font-size:17px;letter-spacing:0.06em;text-transform:uppercase;margin:0">{{ nextProject.titre }}</p>
+        </div>
+      </nav>
       </div>
     </main>
   </sc-if>
@@ -511,13 +536,13 @@ class Component extends DCLogic {
       methode: 'Méthode', commanditaires: 'Commanditaires', nf: 'n. f.',
       recolter: '( Récolter )', traduire: '{ Traduire }', transmettre: '[ Transmettre ]',
       enseignement: 'Enseignement', collaborations: 'Collaborations', contact: 'Contact',
-      kitComplet: 'Télécharger le kit complet', entrer: 'Entrer', lectures: 'Lectures',
+      kitComplet: 'Télécharger le kit complet', entrer: 'Entrer', lectures: 'Lectures', precedent: 'Projet précédent', suivant: 'Projet suivant',
       projetsIntro: "Les usages, les gestes, les récits, les savoir-faire et les relations deviennent les témoins d'une époque autant que les ressources des projets à venir." },
     en: { navProjets: 'projects', navPratique: 'practice', navApropos: 'about',
       methode: 'Method', commanditaires: 'Commissioning bodies', nf: 'n.',
       recolter: '( Gathering )', traduire: '{ Translating }', transmettre: '[ Passing on ]',
       enseignement: 'Teaching', collaborations: 'Collaborations', contact: 'Contact',
-      kitComplet: 'Download the full kit', entrer: 'Enter', lectures: 'Readings',
+      kitComplet: 'Download the full kit', entrer: 'Enter', lectures: 'Readings', precedent: 'Previous project', suivant: 'Next project',
       projetsIntro: "Uses, gestures, accounts, know-how and relations become the witnesses of an era as much as the resources of the projects to come." },
   };
 
@@ -531,7 +556,17 @@ class Component extends DCLogic {
       fichier: 'public/documents/plasticite-essai.pdf', fichierLabel: "Télécharger l'essai",
       fichier2: 'public/documents/plasticite-manifeste-a3.pdf', fichier2Label: 'Télécharger le manifeste',
       categorie: 'Chaire · Recherche, édition & production',
-      contexte: "La Chaire « Plasticité des Lieux de Vie », hébergée par Strate École de Design et la Région Île-de-France dans le cadre du programme régional « Construire au Futur, Habiter le Futur », explore une approche sensible et systémique du territoire par le design. Intervention comme chargée de projet, rédactrice et conceptrice graphique aux côtés d'Anne Bugugnani (directrice de la Chaire), Sophie Rouay-Lambert et Martin Locret-Collet (chercheur·euses référent·es). ",
+      contexte: "La Chaire « Plasticité des Lieux de Vie », hébergée par Strate École de Design et la Région Île-de-France dans le cadre du programme régional « Construire au Futur, Habiter le Futur », explore une approche sensible et systémique du territoire par le design.",
+      credits: "Intervention comme chargée de projet, rédactrice et conceptrice graphique aux côtés d'Anne Bugugnani (directrice de la Chaire), Sophie Rouay-Lambert et Martin Locret-Collet (chercheur·euses référent·es).",
+      fichierVisuel: 'public/images/projets/apercu-plasticite-essai.webp',
+      fichier2Visuel: 'public/images/projets/apercu-plasticite-manifeste.webp',
+      schemasTitre: 'Les quatre plasticités',
+      schemas: [
+        { titre: 'Plasticité relationnelle', src: 'public/images/projets/plasticite-relationnelle.webp' },
+        { titre: 'Plasticité organisationnelle', src: 'public/images/projets/plasticite-organisationnelle.webp' },
+        { titre: 'Plasticité œconomique', src: 'public/images/projets/plasticite-oeconomique.webp' },
+        { titre: 'Plasticité technique', src: 'public/images/projets/plasticite-technique.webp' },
+      ],
       recolter: "Rédaction d'articles sur des projets exemplaires venant illustrer les quatre plasticités identifiées par la recherche de la Chaire — relationnelle, organisationnelle, œconomique et technique — et conception éditoriale du site web qui les rassemble.",
       traduire: "Conception du manifeste « La Fabrique de la Plasti-Cité », qui formalise la méthode de la Chaire, ainsi que du schéma de synthèse reliant les quatre plasticités aux rôles du designer. Cette traduction graphique et éditoriale rend opérante une recherche jusque-là dispersée entre séminaires et contributions de chercheur·euses.",
       transmettre: "Conception de la trame de discours, choix des intervenant·es et production de la matinée de restitution « Le Temps comme matériau du Projet » (4 juin 2026) — réunissant l'Atelier CRAFT, Bellastock et Vraiment Vraiment autour de la méthode plastique. Co-direction de l'essai « Faire reliance pour Faire Plasticité », qui prolonge cette restitution au-delà de l'événement.",
@@ -563,6 +598,7 @@ class Component extends DCLogic {
     {
       titre: "L'Unité de Voisinage",
       slug: 'unite-de-voisinage',
+      youtube: 'y4UE13gn944',
       annees: '2021',
       categorie: 'Commande Bouygues Immobilier · Conception collaborative',
       contexte: "Commande de laboratoire d'espaces à l'échelle du quartier, sous le thème de l'urbanisme transitoire pour Bouygues Immobilier.",
@@ -688,7 +724,15 @@ class Component extends DCLogic {
       fichierLabel: 'Download the essay',
       fichier2Label: 'Download the manifesto',
       categorie: 'Research Chair · Research, editorial & production',
-      contexte: "The « Plasticité des Lieux de Vie » Chair, hosted by Strate École de Design and the Île-de-France Region within the regional programme « Construire au Futur, Habiter le Futur », explores a sensitive, systemic approach to territory through design. Involved as project manager, writer and graphic designer alongside Anne Bugugnani (Chair director), Sophie Rouay-Lambert and Martin Locret-Collet (lead researchers).",
+      contexte: "The « Plasticité des Lieux de Vie » Chair, hosted by Strate École de Design and the Île-de-France Region within the regional programme « Construire au Futur, Habiter le Futur », explores a sensitive, systemic approach to territory through design.",
+      credits: "Involved as project manager, writer and graphic designer alongside Anne Bugugnani (Chair director), Sophie Rouay-Lambert and Martin Locret-Collet (lead researchers).",
+      schemasTitre: 'The four plasticities',
+      schemas: [
+        { titre: 'Relational plasticity', src: 'public/images/projets/plasticite-relationnelle.webp' },
+        { titre: 'Organisational plasticity', src: 'public/images/projets/plasticite-organisationnelle.webp' },
+        { titre: 'Œconomic plasticity', src: 'public/images/projets/plasticite-oeconomique.webp' },
+        { titre: 'Technical plasticity', src: 'public/images/projets/plasticite-technique.webp' },
+      ],
       recolter: "Writing articles on exemplary projects illustrating the four plasticities identified by the Chair's research — relational, organisational, œconomic and technical — and editorial design of the website that brings them together.",
       traduire: "Design of the manifesto « La Fabrique de la Plasti-Cité », which formalises the Chair's method, together with the synthesis diagram linking the four plasticities to the designer's roles. This graphic and editorial translation makes operative a body of research until then scattered across seminars and individual contributions.",
       transmettre: "Writing the through-line, selecting the speakers and producing the closing morning « Time as project material » (June 4th 2026) — bringing together three exemplary french studios : Atelier CRAFT, Bellastock and Vraiment Vraiment around the plastic method. Co-editor of the essay « Faire reliance pour Faire Plasticité », which carries that morning beyond the event itself.",
@@ -987,8 +1031,28 @@ class Component extends DCLogic {
           hasPhoto: !cp.sansPhoto,
           photoBrute: !cp.sansPhoto && !!cp.photoBrute,
           photoGradee: !cp.sansPhoto && !cp.photoBrute,
-          hasActions: !!cp.lien || fichierOk || fichier2Ok || !!cp.video || (!!cp.kit && this.state.kitReady !== false) };
+          hasActions: !!cp.lien || fichierOk || fichier2Ok || !!cp.video || (!!cp.kit && this.state.kitReady !== false),
+          cartes: (() => {
+            const down = 'transform:translateY(3px)', side = 'transform:translateX(4px)';
+            const c = [];
+            if (fichierOk) c.push({ href: cp.fichier, label: cp.fichierLabel, visuel: cp.fichierVisuel || '', hover: down });
+            if (fichier2Ok) c.push({ href: cp.fichier2, label: cp.fichier2Label, visuel: cp.fichier2Visuel || '', hover: down });
+            if (cp.kit && this.state.kitReady !== false) c.push({ href: cp.kit, label: t.kitComplet, visuel: '', hover: down });
+            if (cp.lien) c.push({ href: cp.lien, label: cp.lienLabel, visuel: '', hover: side });
+            if (cp.video) c.push({ href: cp.video, label: cp.videoLabel, visuel: '', hover: side });
+            return c.map(x => ({ ...x, hasVisuel: !!x.visuel }));
+          })(),
+          hasMedia: !cp.sansPhoto || !!cp.lien || fichierOk || fichier2Ok || !!cp.video || !!cp.kit,
+          mediaCols: cp.sansPhoto ? 'minmax(0,1fr)' : ((!!cp.lien || fichierOk || fichier2Ok || !!cp.video || !!cp.kit) ? 'minmax(0,2fr) minmax(0,1fr)' : 'minmax(0,1fr)'),
+          photoMinH: '440px',
+          photoRatio: 'auto',
+          mediaWrapStyle: (!!cp.lien || fichierOk || fichier2Ok || !!cp.video || !!cp.kit) ? '' : 'margin-left:18%;max-width:min(820px,82%)',
+          hasCredits: !!cp.credits,
+          hasYoutube: !!cp.youtube, youtubeSrc: cp.youtube ? 'https://www.youtube-nocookie.com/embed/' + cp.youtube + '?rel=0' : '',
+          schemas: cp.schemas || [], hasSchemas: !!(cp.schemas && cp.schemas.length), schemasTitre: cp.schemasTitre || '' };
       })(),
+      prevProject: (() => { const i = (projectIndex - 1 + data.length) % data.length; return { titre: data[i].titre, onClick: () => this.go('fiche', i) }; })(),
+      nextProject: (() => { const i = (projectIndex + 1) % data.length; return { titre: data[i].titre, onClick: () => this.go('fiche', i) }; })(),
       goHome: () => this.go('home'),
       goProjets: () => this.go('projets'),
       enseignement: (lang === 'en' ? this.enseignementEN : [
